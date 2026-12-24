@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+
+<title>مهام الفريق · تجربة</title><link rel="preload" href="../../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/cairo.css?v=20261225b2"><style>
+:root{
+  --bg:#f3f4f0; --paper:#ffffff; --ink:#24302a; --muted:#59645d; --line:#d3d9d3; --soft:#e8ece8;
+  --green:#2f5547; --on-green:#ffffff; --gold:#c18a3f; --teal:#2f5547; --accent:#2f5547;
+  --due:#85550c; --due-bg:#f7ecd9; --late:#a3452f; --late-bg:#f6e1da; --wait:#2f5547; --wait-bg:#e0eeee; --won:#2f7a4f; --won-bg:#dff0e5; --gone:#6b6f6c;
+  --font:'Cairo',Tahoma,'Segoe UI',Arial,sans-serif;
+}
+@media not all{ :root:not([data-theme="light"]){
+  --bg:#131a16; --paper:#1b241f; --ink:#e6ebe7; --muted:#a2ada5; --line:#34423a; --soft:#223029;
+  --green:#3f7a5d; --on-green:#ffffff; --gold:#d6a25c; --teal:#74b3b7; --accent:#9fd0b4;
+  --due:#e6b96c; --due-bg:#3a2f1c; --late:#ef9a83; --late-bg:#3f2520; --wait:#8ecbcf; --wait-bg:#1f3536; --won:#7fcf9e; --won-bg:#1e3828; --gone:#a2ada5; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#131a16; --paper:#1b241f; --ink:#e6ebe7; --muted:#a2ada5; --line:#34423a; --soft:#223029;
+  --green:#3f7a5d; --on-green:#ffffff; --gold:#d6a25c; --teal:#74b3b7; --accent:#9fd0b4;
+  --due:#e6b96c; --due-bg:#3a2f1c; --late:#ef9a83; --late-bg:#3f2520; --wait:#8ecbcf; --wait-bg:#1f3536; --won:#7fcf9e; --won-bg:#1e3828; --gone:#a2ada5; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.app{max-width:720px;margin:0 auto;padding-block:12px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.4}
+p{margin:0}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:21px;color:var(--accent);min-width:0}
+.brand small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.pill{min-height:40px;padding:2px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--accent);font-weight:600;cursor:pointer}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:8px 12px;border:1px dashed var(--teal);border-radius:12px;font-size:14px;color:var(--muted)}
+.badge{background:var(--teal);color:#fff;font-weight:700;border-radius:999px;padding:0 10px;font-size:13px}
+.linkbtn{border:0;background:none;padding:6px 4px;color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer;min-height:40px;text-align:start}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 4px;margin:14px 0 14px;border-bottom:1px solid var(--line)}
+.tab{flex:1 1 auto;min-height:44px;padding:4px 5px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab .n{display:inline-block;min-width:22px;margin-inline-start:4px;padding:0 6px;border-radius:999px;background:var(--due-bg);color:var(--due);font-size:12px;line-height:20px}
+.hint{font-size:13px;color:var(--muted)}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);text-align:center}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:28px}
+
+
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.summary.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:460px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.summary.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.sum b{display:block;font-size:21px;line-height:1.3}
+.sum span{font-size:12px;color:var(--muted)}
+.sum.late b{color:var(--late)} .sum.due b{color:var(--due)} .sum.wait b{color:var(--wait)} .sum.won b{color:var(--won)}
+.group{margin:18px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.group h2{font-size:17px;min-width:0}
+.group .c{font-size:13px;color:var(--muted)}
+.cards{display:grid;gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
+.card.late{border-inline-start:4px solid var(--late)} .card.due{border-inline-start:4px solid var(--due)} .card.letgo{border-inline-start:4px solid var(--gone)} .card.calltoday{border-inline-start:4px solid var(--teal)}
+.sec .card{border:0;padding:0}
+.who{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.who .name{font-weight:700;font-size:17px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:start;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;min-width:0}
+.who .meta{font-size:13px;color:var(--muted)}
+.why{font-size:14px;font-weight:600}
+.why.late{color:var(--late)} .why.due{color:var(--due)} .why.letgo{color:var(--gone)} .why.calltoday{color:var(--teal)}
+.points{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;min-width:0}
+.points p.t{font-weight:700;font-size:13px;color:var(--muted)}
+.points ul{margin:2px 0 0;padding-inline-start:18px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{min-height:44px;padding:4px 14px;border:1px solid var(--green);border-radius:12px;background:var(--green);color:var(--on-green);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.btn.ghost[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.btn.small{min-height:40px;font-size:14px;padding:2px 12px}
+.btn.warn{background:transparent;border-color:var(--late);color:var(--late)}
+.btn.link{background:var(--wait-bg);border-color:var(--wait-bg);color:var(--wait)}
+.inline{display:grid;gap:8px;background:var(--soft);border-radius:10px;padding:10px 12px;min-width:0}
+.chip{display:inline-block;border-radius:999px;padding:0 10px;font-size:12px;font-weight:700;line-height:22px;white-space:nowrap}
+.chip.new{background:var(--due-bg);color:var(--due)} .chip.talked{background:var(--soft);color:var(--ink)} .chip.offer{background:var(--wait-bg);color:var(--wait)}
+.chip.client{background:var(--won-bg);color:var(--won)} .chip.notnow{background:var(--soft);color:var(--gone)} .chip.lost{background:var(--soft);color:var(--gone)}
+.mini{display:grid;gap:6px}
+.mini .row1{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
+.mini .row1 button{border:0;background:none;padding:0;font-weight:700;cursor:pointer;color:var(--ink);text-align:start;min-height:32px}
+.mini .row1 span{font-size:13px;color:var(--muted)}
+details.fold{margin-top:8px}
+details.fold summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:6px;color:var(--wait)}
+.note-rule{font-size:13px;color:var(--muted);margin:0 0 8px}
+
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center}
+.search{flex:1 1 180px;min-width:0;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px}
+.fchip{flex:0 0 auto;min-height:40px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:start;width:100%;min-width:0}
+.lrow .nm{font-weight:700;min-width:0}
+.lrow .sub{grid-column:1 / -1;font-size:13px;color:var(--muted)}
+.lrow .nx{font-size:13px;font-weight:700}
+.nx.late{color:var(--late)} .nx.due{color:var(--due)} .nx.wait{color:var(--wait)}
+
+
+.sheet{display:grid;gap:12px}
+.back{justify-self:start}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;min-width:0}
+.sec h3{font-size:16px}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-weight:600;font-size:14px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.6}
+input[type=tel],input[type=email],.ltr{direction:ltr;text-align:start}
+[dir=rtl] input[type=tel],[dir=rtl] input[type=email],[dir=rtl] .ltr{text-align:right}
+textarea{resize:vertical}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.check input{width:22px;height:22px;flex:0 0 auto;margin-top:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.timeline li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px;border-inline-start:2px solid var(--line);padding-inline-start:10px}
+.timeline .d{font-size:12px;color:var(--muted);white-space:nowrap}
+.timeline .k{font-weight:700}
+.timeline .nt{grid-column:1 / -1;color:var(--muted)}
+.status{font-size:14px;color:var(--muted);min-height:1.7em}
+
+
+.bars{display:grid;gap:10px}
+.bar{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.bar .top2{display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;font-weight:700}
+.bar .top2 span:last-child{font-size:13px;color:var(--muted);font-weight:600}
+.track{position:relative;height:12px;border-radius:6px;background:var(--soft);margin-top:8px;overflow:hidden}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;display:block}
+.track i.all{background:var(--teal);opacity:.35} .track i.won{background:var(--won)}
+.funnel{display:grid;gap:6px}
+.funnel div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.funnel div small{color:var(--muted);font-weight:600}
+.out{width:100%;min-height:120px;font-family:'Cairo',Tahoma,sans-serif;font-size:13px;direction:ltr;text-align:left}
+
+
+.paper{background:#fff;color:#1d2420;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14px;line-height:1.7;min-width:0}
+.paper h1{font-size:20px;border-bottom:2px solid #c18a3f;padding-bottom:6px;margin-bottom:8px}
+.paper h2{font-size:16px;margin:14px 0 4px}
+.paper .pm{color:#4d5650;font-size:12px}
+.paper .prow{border-bottom:1px solid #d3d9d3;padding:6px 0;break-inside:avoid}
+.paper .prow b{font-size:15px}
+.paper .box{display:inline-block;width:14px;height:14px;border:1.5px solid #1d2420;border-radius:3px;margin-inline-end:8px;vertical-align:-2px}
+.paper table{width:100%;border-collapse:collapse;margin-top:4px}
+.paper th,.paper td{border-bottom:1px solid #d3d9d3;padding:4px 6px;text-align:start;font-size:13px}
+#paper{display:none}
+@media print{
+  body{background:#fff}
+  .app,.overlay,#selftest{display:none!important}
+  #paper{display:block}
+  #paper .paper{border:0;border-radius:0;padding:0}
+  @page{size:A4;margin:14mm}
+}
+
+
+.overlay{position:fixed;inset:0;background:rgba(20,26,22,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.dialog{background:var(--paper);border-radius:16px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px}
+.dialog h2{font-size:19px}
+.savebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--late-bg);color:var(--late);border:2px solid var(--late);font-weight:700;font-size:14px}
+.savebar .btn{background:var(--late);border-color:var(--late);color:#fff}
+#selftest{position:fixed;left:8px;right:8px;bottom:8px;max-height:46vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7;z-index:99}
+#selftest .f{font-weight:700;color:var(--late)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>
+.t-week{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 4px}
+.t-week b{font-weight:700}
+.t-bar{height:10px;border-radius:6px;background:var(--soft);margin:8px 0 6px;overflow:hidden}
+.t-bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+.t-need{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.t-need li{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--due);border-radius:10px;padding:8px 12px;font-size:15px}
+.t-need li.late{border-inline-start-color:var(--late)}
+.t-brief{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.t-brief h3{font-size:15px;color:var(--accent);margin:0 0 2px}
+.t-brief h3+p{margin:0 0 10px}
+.t-brief ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.t-brief li{display:flex;gap:8px;align-items:flex-start}
+.t-brief li::before{content:"";flex:0 0 16px;height:16px;margin-top:5px;border:1.5px solid var(--green);border-radius:4px;background:var(--paper)}
+.t-brief li.on::before{content:"✓";background:var(--green);color:#fff;font-size:12px;line-height:14px;text-align:center}
+.card .who .name{text-decoration:none}
+.t-meta{font-size:14px;color:var(--muted)}
+.chip.review{background:var(--due-bg);color:var(--due)} .chip.pay{background:var(--wait-bg);color:var(--wait)}
+.chip.stop{background:var(--late-bg);color:var(--late)}
+</style>
+<style>
+.dmS-bar{max-width:760px;margin:10px auto 0;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font:14px/1.6 'Cairo',Tahoma,sans-serif}
+.dmS-banner{width:calc(100% - 24px);max-width:760px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#e7f0ec;color:#22302a;font:15px/1.7 'Cairo',Tahoma,sans-serif}
+.dmS-bar button{font:600 14px/1 'Cairo',Tahoma,sans-serif;min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid #c9d3ce;background:#fff;color:#2f5547;cursor:pointer}
+.dmS-bar button[aria-pressed="true"]{background:#2f5547;color:#fff;border-color:#2f5547}
+.dmS-label{display:block;margin:18px 0 8px;font:700 14px/1.4 'Cairo',Tahoma,sans-serif;color:#2f5547}
+.dmS-gap{margin:18px 0;padding:22px 16px;border:2px dashed #b9c6bf;border-radius:16px;text-align:center;background:repeating-linear-gradient(135deg,#f6f8f7 0 12px,#eef2f0 12px 24px);font-family:'Cairo',Tahoma,sans-serif}
+.dmS-gap b{display:block;font-size:18px;color:#22302a;margin-bottom:6px}
+.dmS-gap p{margin:0 0 12px;color:#4d5c55}
+.dmS-cta{display:inline-block;min-height:44px;padding:11px 18px;border-radius:12px;background:#2f5547;color:#fff !important;text-decoration:none;font-weight:700}
+.dmS-end{width:calc(100% - 24px);max-width:760px;margin:20px auto 30px;padding:20px 16px;border-radius:16px;background:#fff;border:1px solid #dcd6cb;text-align:center;font:15px/1.7 'Cairo',Tahoma,sans-serif;color:#22302a}
+.dmS-end h2{font-size:19px;margin:0 0 8px}
+.dmS-end p{margin:0 0 12px;color:#4d5c55}
+.dmS-static button,.dmS-static input,.dmS-static textarea,.dmS-static select,.dmS-static a:not(.dmS-cta){pointer-events:none}
+.dmS-static button,.dmS-static input,.dmS-static textarea,.dmS-static select{font-family:'Cairo',Tahoma,sans-serif}
+.dmS-static [hidden]{display:none !important}
+.dmS-static button:disabled{opacity:1}
+.dmS-static textarea{resize:none}
+.dmS-static *{animation:none !important;transition:none !important}
+.dmS-static .app{padding-bottom:0;min-height:0}
+.dmS-doc{position:static !important;inset:auto !important;display:block !important;height:auto !important;max-height:none !important;overflow:visible !important;background:none !important;z-index:auto !important;padding:0 !important}
+.dmS-lang[hidden]{display:none !important}
+.dmS-static main>.hint,.dmS-static main>.acts{margin-bottom:8px}
+@media (max-width:460px){.dmS-odd .summary>.sum:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:600px){
+.dmS-stack,.dmS-stack tbody,.dmS-stack tr{display:block;width:100%}
+.dmS-stack thead{display:none}
+.dmS-stack tr{border:1px solid #d3d9d3;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.dmS-static .dmS-stack td{border:0;padding:3px 0;width:100%;display:flex;gap:10px;font-size:14px;overflow-wrap:break-word;word-break:normal;text-align:start}
+.dmS-stack td::before{content:attr(data-l);flex:0 0 92px;font-weight:700;color:#4d5c55}
+}
+@media print{.dmS-bar,.dmS-banner,.dmS-gap,.dmS-end{display:none}}
+</style>
+</head>
+<body>
+<div class="dmS-bar"><span id="dmS-g"><span data-ar-m="الكلام معايا بصيغة:" data-ar-f="الكلام معايا بصيغة:" data-en="">الكلام معايا بصيغة:</span> <button type="button" data-g="m" aria-pressed="true">أنت</button> <button type="button" data-g="f" aria-pressed="false">أنتِ</button></span><button type="button" data-lang="1"><span data-ar-m="English" data-ar-f="English" data-en="عربي">English</span></button></div>
+<p class="dmS-banner"><b><span data-ar-m="تجربة:" data-ar-f="تجربة:" data-en="Demo:">تجربة:</span></b> <span data-ar-m="كل الأسماء والأرقام هنا خيالية." data-ar-f="كل الأسماء والأرقام هنا خيالية." data-en="every name and number here is made up.">كل الأسماء والأرقام هنا خيالية.</span></p>
+<section class="dmS-lang dmS-static dmS-odd" data-l="ar" lang="ar" dir="rtl"><div class="app"><header class="top"><p class="brand"><span>مهام الفريق</span><small>مين بيعمل إيه، وإيه اللي خلص</small></p></header><div class="exbar"><span class="badge">مثال</span><span>فريدة، صاحبة «ورق وشريط» للهدايا، وجنى اللي بتساعدها · شخصيات خيالية، وكل المهام والأرقام هنا متألّفة</span></div>
+<main>
+<span class="dmS-label">البداية</span>
+<p class="hint">الأحد 20 ديسمبر · أول الأسبوع</p><div class="summary three"><div class="sum due"><b>5</b><span>مهام مفتوحة</span></div><div class="sum"><b>12</b><span>مهمة خلصت</span></div><div class="sum"><b>1,450 جنيه</b><span>اتصرف الشهر دا</span></div></div><div class="group"><h2>مستني منك انهارده</h2><span class="c">1</span></div><ul class="t-need"><li class="late">«جرد المخزن» واقفة: جنى مستنية منك مفتاح المخزن.</li></ul><div class="group"><h2>أسبوع جنى</h2><span class="c">20 – 26 ديسمبر</span></div><div class="t-week"><p><b>10 ساعات</b> من 20</p><div class="t-bar"><i style="width:50%"></i></div><p class="hint">متوزّع 10 ساعات · فاضل 10 ساعات</p></div><div class="group"><h2>المهام</h2><span class="c">5</span></div><div class="cards"><article class="card"><div class="who"><span class="name">تصوير 10 منتجات جديدة</span><span class="chip offer">شغّالة عليها</span></div><p class="t-meta">ميعادها التلات 22 ديسمبر · حوالي 3 ساعات · 400 جنيه</p><div class="t-brief"><h3>هتتسلّم إيه بالضبط</h3><p>10 صور بخلفية بيضا، صورة لكل منتج، في ⁨folder⁩ واحد.</p><h3>اتسلّمت زي المتوقع لو…</h3><ul><li><span>كل صورة واضحة ومن غير ضل</span></li><li><span>اسم كل صورة هو اسم المنتج</span></li><li><span>المقاس مربع، جاهز للـ ⁨post⁩</span></li></ul></div></article><article class="card"><div class="who"><span class="name">جرد المخزن</span><span class="chip stop">واقفة</span></div><p class="t-meta">الميعاد متوقف لحد ما المفتاح يوصل · حوالي ساعتين · 180 جنيه</p></article><article class="card"><div class="who"><span class="name">الرد على رسايل ⁨Instagram⁩</span><span class="chip offer">شغّالة عليها</span></div><p class="t-meta">ميعادها الأربع 23 ديسمبر · حوالي ساعتين · 160 جنيه</p></article><article class="card"><div class="who"><span class="name">تغليف طلبات الخميس</span><span class="chip new">لسه متبدأتش</span></div><p class="t-meta">ميعادها الأربع 23 ديسمبر · حوالي ساعتين · 170 جنيه</p></article><article class="card"><div class="who"><span class="name">كشف طلبات الأسبوع</span><span class="chip new">لسه متبدأتش</span></div><p class="t-meta">ميعادها الخميس 24 ديسمبر · حوالي ساعة · 90 جنيه</p></article></div>
+<div class="dmS-gap"><b>الطريق كامل في الأداة</b><p>الخطوات اللي بين البداية والنتيجة موجودة في الأداة الكاملة بس.</p><a class="dmS-cta" href="../../ar/booking/"><span data-ar-m="احجز مكالمة مجانية" data-ar-f="احجزي مكالمة مجانية" data-en="Book a free call">احجز مكالمة مجانية</span></a></div>
+<span class="dmS-label">النتيجة</span>
+<p class="hint">الخميس 24 ديسمبر · نفس الأسبوع، بعد 4 أيام</p><div class="summary three"><div class="sum won"><b>15</b><span>مهمة خلصت</span></div><div class="sum due"><b>1</b><span>مستنية مراجعتك</span></div><div class="sum"><b>2,200 جنيه</b><span>اتصرف الشهر دا</span></div></div><div class="group"><h2>مستني منك انهارده</h2><span class="c">2</span></div><ul class="t-need"><li><span data-ar-m="راجع «كشف طلبات الأسبوع»: اتسلّم انهارده." data-ar-f="راجعي «كشف طلبات الأسبوع»: اتسلّم انهارده.">راجع «كشف طلبات الأسبوع»: اتسلّم انهارده.</span></li><li><span data-ar-m="ابعت 160 جنيه عن «الرد على رسايل ⁨Instagram⁩» قبل الأحد 27 ديسمبر." data-ar-f="ابعتي 160 جنيه عن «الرد على رسايل ⁨Instagram⁩» قبل الأحد 27 ديسمبر.">ابعت 160 جنيه عن «الرد على رسايل ⁨Instagram⁩» قبل الأحد 27 ديسمبر.</span></li></ul><div class="group"><h2>أسبوع جنى</h2><span class="c">20 – 26 ديسمبر</span></div><div class="t-week"><p><b>9 ساعات و15 دقيقة</b> من 20</p><div class="t-bar"><i style="width:46%"></i></div><p class="hint">ولا ساعة زيادة عن اللي اتفقتوا عليه</p></div><div class="group"><h2>مين عمل إيه</h2><span class="c">5</span></div><div class="cards"><article class="card"><div class="who"><span class="name">تصوير 10 منتجات جديدة</span><span class="chip client">خلصت واتدفعت ✓</span></div><p class="t-meta">ساعتين و40 دقيقة · 400 جنيه</p><div class="t-brief"><h3>هتتسلّم إيه بالضبط</h3><p>10 صور بخلفية بيضا، صورة لكل منتج، في ⁨folder⁩ واحد.</p><h3>اتسلّمت زي المتوقع (3 من 3)</h3><ul><li class="on"><span>كل صورة واضحة ومن غير ضل</span></li><li class="on"><span>اسم كل صورة هو اسم المنتج</span></li><li class="on"><span>المقاس مربع، جاهز للـ ⁨post⁩</span></li></ul></div></article><article class="card"><div class="who"><span class="name">جرد المخزن</span><span class="chip client">خلصت واتدفعت ✓</span></div><p class="t-meta">ساعتين و10 دقايق · 180 جنيه · اتسلّمت زي المتوقع</p></article><article class="card"><div class="who"><span class="name">تغليف طلبات الخميس</span><span class="chip client">خلصت واتدفعت ✓</span></div><p class="t-meta">ساعة و50 دقيقة · 170 جنيه · اتقبلت، وفيها حاجة واحدة تتحسّن المرة اللي جاية</p></article><article class="card"><div class="who"><span class="name">الرد على رسايل ⁨Instagram⁩</span><span class="chip pay">اتوافق عليها، مستنية الدفع</span></div><p class="t-meta">ساعة و45 دقيقة · 160 جنيه · اتسلّمت زي المتوقع</p></article><article class="card"><div class="who"><span class="name">كشف طلبات الأسبوع</span><span class="chip review">مستنية مراجعتك</span></div><p class="t-meta">50 دقيقة · 90 جنيه</p></article></div>
+</main>
+<p class="foot">مهام الفريق · آية مصطفى</p></div></section>
+<section class="dmS-lang dmS-static dmS-odd" data-l="en" lang="en" dir="ltr" hidden><div class="app"><header class="top"><p class="brand"><span>Team Task Tracker</span><small>Who does what, and what is done</small></p></header><div class="exbar"><span class="badge">Example</span><span>Farida, owner of «Paper &amp; Ribbon» gifts, and Gana, her assistant · fictional people, every task and number here is made up</span></div>
+<main>
+<span class="dmS-label">The start</span>
+<p class="hint">Sunday 20 December · the start of the week</p><div class="summary three"><div class="sum due"><b>5</b><span>open tasks</span></div><div class="sum"><b>12</b><span>tasks finished</span></div><div class="sum"><b>1,450 EGP</b><span>spent this month</span></div></div><div class="group"><h2>Waiting for you today</h2><span class="c">1</span></div><ul class="t-need"><li class="late">«Stock count» is stuck: Gana is waiting for the storeroom key from you.</li></ul><div class="group"><h2>Gana’s week</h2><span class="c">20 – 26 December</span></div><div class="t-week"><p><b>10 hours</b> of 20</p><div class="t-bar"><i style="width:50%"></i></div><p class="hint">10 hours planned · 10 hours left</p></div><div class="group"><h2>Tasks</h2><span class="c">5</span></div><div class="cards"><article class="card"><div class="who"><span class="name">Photograph 10 new products</span><span class="chip offer">In progress</span></div><p class="t-meta">Due Tue 22 Dec · about 3 hours · 400 EGP</p><div class="t-brief"><h3>Exactly what gets delivered</h3><p>10 photos on a white background, one per product, in one folder.</p><h3>Delivered as expected if…</h3><ul><li><span>Every photo is clear, with no shadows</span></li><li><span>Each photo carries the product’s name</span></li><li><span>Square size, ready to post</span></li></ul></div></article><article class="card"><div class="who"><span class="name">Stock count</span><span class="chip stop">Stuck</span></div><p class="t-meta">Deadline paused until the key arrives · about 2 hours · 180 EGP</p></article><article class="card"><div class="who"><span class="name">Answer Instagram messages</span><span class="chip offer">In progress</span></div><p class="t-meta">Due Wed 23 Dec · about 2 hours · 160 EGP</p></article><article class="card"><div class="who"><span class="name">Wrap Thursday’s orders</span><span class="chip new">Not started</span></div><p class="t-meta">Due Wed 23 Dec · about 2 hours · 170 EGP</p></article><article class="card"><div class="who"><span class="name">List of the week’s orders</span><span class="chip new">Not started</span></div><p class="t-meta">Due Thu 24 Dec · about 1 hour · 90 EGP</p></article></div>
+<div class="dmS-gap"><b>The full path is inside the tool</b><p>The steps between the start and the result are only in the full tool.</p><a class="dmS-cta" href="../../booking/"><span data-ar-m="احجز مكالمة مجانية" data-ar-f="احجزي مكالمة مجانية" data-en="Book a free call">احجز مكالمة مجانية</span></a></div>
+<span class="dmS-label">The result</span>
+<p class="hint">Thursday 24 December · the same week, 4 days later</p><div class="summary three"><div class="sum won"><b>15</b><span>tasks finished</span></div><div class="sum due"><b>1</b><span>waiting for your review</span></div><div class="sum"><b>2,200 EGP</b><span>spent this month</span></div></div><div class="group"><h2>Waiting for you today</h2><span class="c">2</span></div><ul class="t-need"><li>Review «List of the week’s orders»: delivered today.</li><li>Send 160 EGP for «Answer Instagram messages» before Sunday 27 December.</li></ul><div class="group"><h2>Gana’s week</h2><span class="c">20 – 26 December</span></div><div class="t-week"><p><b>9 hours 15 minutes</b> of 20</p><div class="t-bar"><i style="width:46%"></i></div><p class="hint">Not one hour more than what you agreed</p></div><div class="group"><h2>Who did what</h2><span class="c">5</span></div><div class="cards"><article class="card"><div class="who"><span class="name">Photograph 10 new products</span><span class="chip client">Finished and paid ✓</span></div><p class="t-meta">2 h 40 min · 400 EGP</p><div class="t-brief"><h3>Exactly what gets delivered</h3><p>10 photos on a white background, one per product, in one folder.</p><h3>Delivered as expected (3 of 3)</h3><ul><li class="on"><span>Every photo is clear, with no shadows</span></li><li class="on"><span>Each photo carries the product’s name</span></li><li class="on"><span>Square size, ready to post</span></li></ul></div></article><article class="card"><div class="who"><span class="name">Stock count</span><span class="chip client">Finished and paid ✓</span></div><p class="t-meta">2 h 10 min · 180 EGP · delivered as expected</p></article><article class="card"><div class="who"><span class="name">Wrap Thursday’s orders</span><span class="chip client">Finished and paid ✓</span></div><p class="t-meta">1 h 50 min · 170 EGP · accepted, with one thing to improve next time</p></article><article class="card"><div class="who"><span class="name">Answer Instagram messages</span><span class="chip pay">Approved, payment pending</span></div><p class="t-meta">1 h 45 min · 160 EGP · delivered as expected</p></article><article class="card"><div class="who"><span class="name">List of the week’s orders</span><span class="chip review">Waiting for your review</span></div><p class="t-meta">50 min · 90 EGP</p></article></div>
+</main>
+<p class="foot">Team Task Tracker · Aya Moustafa</p></div></section>
+<div class="dmS-end"><h2><span data-ar-m="دا كان مثال خيالي. عايز تشوف فريقك أنت بالوضوح دا؟" data-ar-f="دا كان مثال خيالي. عايزة تشوفي فريقك أنتِ بالوضوح دا؟" data-en="That was a fictional example. Want to see your own team this clearly?">دا كان مثال خيالي. عايز تشوف فريقك أنت بالوضوح دا؟</span></h2><p><span data-ar-m="الأداة دي لعملائي بس، متفصّلة على شغل كل واحد فيهم. أول خطوة هي المكالمة المجانية." data-ar-f="الأداة دي لعملائي بس، متفصّلة على شغل كل واحد فيهم. أول خطوة هي المكالمة المجانية." data-en="This tool is for my clients only, adapted to each one’s work. The first step is the free call.">الأداة دي لعملائي بس، متفصّلة على شغل كل واحد فيهم. أول خطوة هي المكالمة المجانية.</span></p><a class="dmS-cta" href="../../ar/booking/"><span data-ar-m="احجز مكالمة مجانية" data-ar-f="احجزي مكالمة مجانية" data-en="Book a free call">احجز مكالمة مجانية</span></a></div>
+<script>
+/* Still page: language + voice switch only. */
+var CTA_AR = "../../ar/booking/", CTA_EN = "../../booking/", TITLE = {"ar": "مهام الفريق · تجربة", "en": "Team Task Tracker · Demo"};
+(function () {
+  var q = location.search, lang = /[?&]lang=en(&|$)/.test(q) ? 'en' : 'ar', g = /[?&]g=f(&|$)/.test(q) ? 'f' : 'm';
+  function cta() {   // the Arabic page opens in the form chosen here
+    if (lang === 'en') return CTA_EN;
+    var p = CTA_AR.split('#');
+    return p[0] + '?g=' + g + (p[1] ? '#' + p[1] : '');
+  }
+  function paint() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = TITLE[lang];
+    document.querySelectorAll('[data-ar-m]').forEach(function (e) {
+      if (lang === 'ar') e.textContent = e.getAttribute('data-ar-' + g);
+      else if (e.hasAttribute('data-en')) e.textContent = e.getAttribute('data-en');
+    });
+    document.querySelectorAll('.dmS-lang').forEach(function (s) { s.hidden = s.getAttribute('data-l') !== lang; });
+    document.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === g)); });
+    document.getElementById('dmS-g').hidden = lang !== 'ar';
+    document.querySelectorAll('.dmS-cta').forEach(function (a) { a.setAttribute('href', cta()); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-g],[data-lang]'); if (!b) return;
+    if (b.hasAttribute('data-g')) g = b.getAttribute('data-g'); else lang = lang === 'ar' ? 'en' : 'ar';
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

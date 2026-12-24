@@ -1,31 +1,19 @@
-/* ==========================================================================
-   Aya Moustafa — the ONE shared source for every page (English and Arabic).
-
-   Change things here once and every page updates:
-   - PRICES and the two dates in the price note
-   - links (Calendly, WhatsApp, Tally, social)
-   - the menu, the header, the phone menu, the footer
-   - the small lines under every "Book a free call" button
-
-   Each page loads this file right after <body>. The header is drawn
-   immediately (so it never flickers). The footer, contacts, prices and
-   booking lines are filled in by AyaLayout.fill(), which site.js calls.
-   ========================================================================== */
 (function () {
   'use strict';
-
-  /* ---------- PRICES: edit here (Western digits, as written on the site) ---------- */
   var PRICES = {
-    weekly: '250',      // weekly group, per Thursday
-    single: '400',      // single session, per hour
-    monthly: '2,500'    // monthly coaching, per month
+    weekly: '250',
+    single: '1,000',
+    singleUsd: '100',
+    monthly: '3,000',
+    monthlyUsd: '360',
+    business: '18,000',
+    businessUp: '16,200',
+    businessUsd: '2,400',
+    businessUsdUp: '2,160',
+    zero: '2,000',
+    zeroUsd: '150'
   };
-  var PRICE_DATES = {
-    offerUntil: { en: '30 November 2026', ar: '30 نوفمبر 2026' },
-    priceUpdate: { en: 'January 2027', ar: 'يناير 2027' }
-  };
-
-  /* ---------- Links ---------- */
+  var PRICE_DATES = {};
   var LINKS = {
     calendly: 'https://calendly.com/ayamoustafa9/clarity-call-with-aya-moustafa',
     whatsapp: 'https://wa.me/201055899872',
@@ -35,26 +23,25 @@
     youtube: 'https://www.youtube.com/@ayamoustafa99',
     email: 'mailto:dreamcareervision@gmail.com'
   };
-
-  /* ---------- Pages (Arabic pages live under ar/) ---------- */
   var PAGES = [
-    { key: 'home',      path: '',                menu: false, en: 'Home',           ar: 'الرئيسية' },
-    { key: 'how',       path: 'how-it-works/',   menu: true,  en: 'How it works',   ar: 'الجلسة بتمشي إزاي' },
-    { key: 'exercises', path: 'free-exercises/', menu: true,  en: 'Free exercises', ar: 'تمارين مجانية' },
-    { key: 'weekly',    path: 'weekly-group/',   menu: true,  en: 'Weekly group',   ar: 'المساحة الأسبوعية' },
-    { key: 'prices',    path: 'prices/',         menu: true,  en: 'Prices',         ar: 'الأسعار' },
-    { key: 'tools',     path: 'tools/',          menu: true,  en: 'Tools',          ar: 'الأدوات' },
-    { key: 'about',     path: 'about/',          menu: true,  en: 'About',          ar: 'عنّي' },
-    { key: 'feedback',  path: 'feedback/',       menu: false, en: 'Feedback',       ar: 'الآراء' }
+    { key: 'home',      path: '',                menu: false, en: 'Home',              ar: 'الرئيسية' },
+    { key: 'business',  path: 'business/',       menu: true,  en: 'Business',          ar: 'Business' },
+    { key: 'personal',  path: 'personal/',       menu: true,  en: 'Personal',          ar: 'Personal' },
+    { key: 'prices',    path: 'prices/',         menu: false, en: 'Prices',            ar: 'الأسعار' },
+    { key: 'tools',     path: 'tools/',          menu: true,  en: 'Tools',             ar: 'الأدوات' },
+    { key: 'booking',   path: 'booking/',        menu: false, en: 'How booking works', ar: 'الحجز بيمشي إزاي' },
+    { key: 'about',     path: 'about/',          menu: true,  en: 'About',             ar: 'عنّي' },
+    { key: 'feedback',  path: 'feedback/',       menu: false, en: 'Feedback',          ar: 'الآراء' },
+    { key: 'how',       path: 'how-it-works/',   menu: false, en: 'How a session works', ar: 'الجلسة بتمشي إزاي' },
+    { key: 'weekly',    path: 'weekly-group/',   menu: false, en: 'Thursday Evening Meeting', ar: 'المساحة الأسبوعية' },
+    { key: 'exercises', path: 'free-exercises/', menu: false, en: 'Free exercises',    ar: 'تمارين مجانية' }
   ];
-
-  /* ---------- Interface words ---------- */
   var T = {
     en: {
       skip: 'Skip to content', home: 'Aya Moustafa, home', name: 'Aya Moustafa', mainNav: 'Main', footerNav: 'Footer',
       menu: 'Menu', close: 'Close', other: 'العربية', otherLang: 'ar',
       book: 'Book a free call', newTab: ' (opens in a new tab)',
-      bookNote: 'Free · 30–45 minutes · online · Arabic or English · no pressure',
+      bookNote: 'Free · 45 minutes · online · Arabic or English · no pressure',
       bookWa: 'or message me on WhatsApp',
       waText: "Hi Aya, I'd like to book a free call.",
       mottoAr: 'اسعى للّي تستاهله، مش اللي سهل توصله',
@@ -65,24 +52,23 @@
       skip: 'روح للمحتوى', home: 'آية مصطفى، الرئيسية', name: 'آية مصطفى', mainNav: 'القايمة الرئيسية', footerNav: 'روابط الموقع',
       menu: 'القايمة', close: 'اقفل', other: 'English', otherLang: 'en',
       book: 'احجز مكالمة مجانية', newTab: ' (بيفتح في صفحة جديدة)',
-      bookNote: 'مجانية · من 30 لـ 45 دقيقة · أونلاين · بالعربي أو بالإنجليزي · من غير أي ضغط',
-      bookWa: 'أو ابعتلي على واتساب',
-      waText: 'أهلًا آية، حابب أحجز مكالمة مجانية.',
+      bookNote: 'مجانية · 45 دقيقة · online · بالعربي أو بالإنجليزي · من غير أي ضغط',
+      bookWa: 'أو رسالة على WhatsApp',
+      waText: 'أهلًا آية، عايز أحجز مكالمة مجانية.',
+      waTextF: 'أهلًا آية، عايزة أحجز مكالمة مجانية.',
       mottoAr: 'اسعى للّي تستاهله، مش اللي سهل توصله',
+      mottoArF: 'اسعي للّي تستاهليه، مش اللي سهل توصليله',
       mottoEn: '',
       copyright: '© 2026 آية مصطفى'
     }
   };
-
-  /* ---------- Contacts (shown left to right on both languages) ---------- */
   var CONTACTS = [
-    { icon: 'whatsapp',  href: LINKS.whatsapp,  label: { en: 'WhatsApp', ar: 'واتساب' },     value: '+20 10 55899872' },
-    { icon: 'instagram', href: LINKS.instagram, label: { en: 'Instagram', ar: 'إنستجرام' },  value: '@aya.moustafa9' },
-    { icon: 'linkedin',  href: LINKS.linkedin,  label: { en: 'LinkedIn', ar: 'لينكدإن' },    value: 'ayamoustafa9' },
-    { icon: 'youtube',   href: LINKS.youtube,   label: { en: 'YouTube', ar: 'يوتيوب' },     value: '@ayamoustafa99' },
-    { icon: 'mail',      href: LINKS.email,     label: { en: 'Email', ar: 'إيميل' },        value: 'dreamcareervision@gmail.com' }
+    { icon: 'whatsapp',  href: LINKS.whatsapp,  label: { en: 'WhatsApp', ar: 'WhatsApp' },     value: '+20 10 55899872' },
+    { icon: 'instagram', href: LINKS.instagram, label: { en: 'Instagram', ar: 'Instagram' },  value: '@aya.moustafa9' },
+    { icon: 'linkedin',  href: LINKS.linkedin,  label: { en: 'LinkedIn', ar: 'LinkedIn' },    value: 'ayamoustafa9' },
+    { icon: 'youtube',   href: LINKS.youtube,   label: { en: 'YouTube', ar: 'YouTube' },     value: '@ayamoustafa99' },
+    { icon: 'mail',      href: LINKS.email,     label: { en: 'Email', ar: 'Email' },        value: 'dreamcareervision@gmail.com' }
   ];
-
   var ICONS =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
     '<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3.5 20.5l1.4-4.1a8.6 8.6 0 1 1 15.6-4.8z"/><path d="M9 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5a6.3 6.3 0 0 0 2.5 2.4c.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.6.4-1.5.6-2.4.3a7.8 7.8 0 0 1-5.1-5.1c-.3-.9-.1-1.7.5-2.5z"/></symbol>' +
@@ -91,17 +77,12 @@
     '<symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.4v5.2l4.4-2.6z"/></symbol>' +
     '<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.6 12 13l8.4-6.4"/></symbol>' +
     '</svg>';
-
-  /* ======================================================================
-     Nothing below needs editing for content changes.
-     ====================================================================== */
   var script = document.currentScript;
-  var ROOT = new URL('..', script.src).href;              // the site's top folder
+  var ROOT = new URL('..', script.src).href;
   var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
   var t = T[lang];
   var pageKey = document.body.getAttribute('data-page') || 'home';
   var page = PAGES.filter(function (p) { return p.key === pageKey; })[0] || PAGES[0];
-
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function url(p, l) { return ROOT + ((l || lang) === 'ar' ? 'ar/' : '') + p.path; }
   function cur(p) { return p.key === pageKey ? ' aria-current="page"' : ''; }
@@ -109,9 +90,7 @@
   function newTab() { return ' target="_blank" rel="noopener"'; }
   function hiddenNewTab() { return '<span class="visually-hidden">' + esc(t.newTab) + '</span>'; }
   var otherUrl = url(page, t.otherLang);
-
   function bookExtras(withWa) {
-    // Two balanced halves: one line each on phones, side by side on wider screens.
     var parts = t.bookNote.split(' · ');
     var half = function (arr) { return arr.map(function (s) { return esc(s).replace(/ /g, '&nbsp;'); }).join(' · '); };
     var note = '<span class="book__half">' + half(parts.slice(0, 3)) + '</span>' +
@@ -136,8 +115,6 @@
   function straightThread() {
     return '<div class="thread" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" focusable="false"><path d="M0 20H1000"/></svg></div>';
   }
-
-  /* ---------- Header + phone menu: drawn right away ---------- */
   var menuLinks = PAGES.filter(function (p) { return p.menu; });
   var header =
     ICONS +
@@ -153,20 +130,19 @@
     '</div></header>' +
     '<nav id="mobile-menu" class="mobile-menu" aria-label="' + esc(t.mainNav) + '" hidden>' +
       straightThread() +
-      '<ul>' + PAGES.map(function (p) { return '<li><a href="' + url(p) + '"' + cur(p) + '>' + esc(p[lang]) + '</a></li>'; }).join('') + '</ul>' +
+      '<ul>' + [PAGES[0]].concat(menuLinks).map(function (p) { return '<li><a href="' + url(p) + '"' + cur(p) + '>' + esc(p[lang]) + '</a></li>'; }).join('') + '</ul>' +
       '<div class="mobile-menu__foot">' + bookBlock('') +
         '<a class="lang-link" href="' + otherUrl + '" hreflang="' + t.otherLang + '" lang="' + t.otherLang + '">' + esc(t.other) + '</a>' +
       '</div>' +
     '</nav>';
   script.insertAdjacentHTML('afterend', header);
-
-  /* ---------- Footer, contacts, prices, booking lines ---------- */
   function footerHtml() {
-    // The About page closes with the motto shown large, so its footer leaves it out.
     var motto = pageKey === 'about' ? '' :
-      // Two even halves, split after the comma (one line on wider screens).
       '<p class="motto"><span class="motto__ar" dir="rtl" lang="ar">' +
-        t.mottoAr.split('، ').map(function (s, i, a) { return '<span class="motto__half">' + esc(s) + (i < a.length - 1 ? '،' : '') + '</span>'; }).join(' ') +
+        t.mottoAr.split('، ').map(function (s, i, a) {
+          var end = i < a.length - 1 ? '،' : '', f = t.mottoArF && t.mottoArF.split('، ')[i];
+          return '<span class="motto__half' + (f ? ' g" data-m="' + esc(s) + end + '" data-f="' + esc(f) + end : '') + '">' + esc(s) + end + '</span>';
+        }).join(' ') +
       '</span>' +
         (t.mottoEn ? '<span class="motto__en" dir="ltr" lang="en">' + esc(t.mottoEn) + '</span>' : '') + '</p>';
     return '<div class="wrap">' + motto +
@@ -182,8 +158,6 @@
       '</div>' +
     '</div>';
   }
-
-  // Under a Book button: the small line, then the WhatsApp link.
   function decorateBook(a) {
     if (a.closest('.book')) return;
     a.href = LINKS.calendly;
@@ -193,7 +167,6 @@
     wrap.appendChild(a);
     wrap.insertAdjacentHTML('beforeend', bookExtras(a.getAttribute('data-book') !== 'no-wa'));
   }
-
   function fill(rootEl) {
     var scope = rootEl || document;
     scope.querySelectorAll('[data-book]').forEach(decorateBook);
@@ -207,18 +180,15 @@
       var v = LINKS[el.getAttribute('data-link')]; if (v) el.href = v;
     });
     scope.querySelectorAll('[data-contacts]').forEach(function (el) { el.outerHTML = contactsHtml(); });
-    // A small "Book a free call" link on the back of each card.
     scope.querySelectorAll('.flip__back').forEach(function (back) {
       if (back.querySelector('.card-book')) return;
       back.insertAdjacentHTML('beforeend', '<p class="card-book"><a href="' + LINKS.calendly + '"' + newTab() + '>' + esc(t.book) + hiddenNewTab() + '</a></p>');
     });
-    // Templates (for example the chooser's result cards) are filled too.
     scope.querySelectorAll('template').forEach(function (tpl) { fill(tpl.content); });
     if (scope === document) {
       var f = document.querySelector('[data-site-footer]');
       if (f && !f.children.length) f.innerHTML = footerHtml();
     }
   }
-
   window.AyaLayout = { fill: fill, lang: lang };
 })();

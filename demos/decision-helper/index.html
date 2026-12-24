@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+
+<title>فكّر قبل ما تقرر · تجربة</title><link rel="preload" href="../../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/cairo.css?v=20261225b2"><style>
+
+:root{--green:#2f5547;--gold:#c18a3f;--ink:#2a2e2b;--bg:#f2f3f0;--teal:#2f5547;--muted:#59615b;--line:#cdd4ce;--paper:#fff;--on-green:#fff;--on-green-soft:#dfe7e1;
+  --font:'Cairo',Tahoma,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.8}
+.app{max-width:520px;margin:0 auto;padding-block:14px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;min-width:0}
+p{margin:0 0 14px}
+
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:12px;min-height:44px}
+.brand{margin:0;font-size:16px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+.lang-btn{min-height:44px;min-width:64px;padding:4px 14px;margin-inline-start:auto;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--green);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:16px;color:var(--muted)}
+
+
+.example-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:16px;color:var(--muted)}
+.badge{background:var(--teal);border:1px solid var(--teal);color:var(--on-green);font-weight:700;font-size:16px;border-radius:999px;padding:0 12px}
+
+
+.screen{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .screen,.overlay{animation:none!important}
+  *{transition:none!important}
+}
+
+
+.card{background:var(--green);color:var(--on-green);border-radius:18px;padding:22px 20px;margin:0 0 20px}
+.card h1,.card h2{margin:0;font-weight:700;line-height:1.4;outline:none;text-wrap:balance}
+.card h1{font-size:30px}
+.card h2{font-size:24px}
+.card h2::after,.gold-line{content:"";display:block;width:48px;height:2px;background:var(--gold);margin:10px 0 12px}
+.kicker{margin:0 0 4px;font-size:16px;letter-spacing:.06em;color:var(--on-green-soft)}
+.lead,.q{margin:0;font-size:19px;font-weight:600;line-height:1.7}
+.hint{margin:8px 0 0;font-size:16px;color:var(--on-green-soft)}
+.note{font-size:16px;color:var(--muted)}
+.privacy{font-size:16px;color:var(--muted);text-align:center;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+
+
+.field{margin:0 0 18px}
+label,.label{display:block;font-weight:600;font-size:16px;margin:0 0 6px}
+.opt{font-weight:400;color:var(--muted);font-size:16px}
+input[type=text],input[type=date],textarea{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;line-height:1.7;resize:vertical;transition:border-color .2s ease}
+input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--teal)}
+::placeholder{color:#8a918c}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 4px;padding:10px 0 0;min-width:0}
+legend{padding:0;padding-inline-end:10px;font-weight:700;font-size:17px}
+.gentle{background:var(--paper);border-inline-start:3px solid var(--teal);border-radius:10px;padding:10px 14px;font-size:16px}
+
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border:1px solid #aab6ad;border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:600}
+.chip[aria-pressed=true]::before{content:"✓ "}
+
+
+.btn{display:block;width:100%;min-height:52px;padding:10px 18px;border:1px solid var(--green);border-radius:14px;background:var(--green);color:var(--on-green);font:inherit;font-weight:700;font-size:18px;cursor:pointer;transition:opacity .2s ease}
+.btn:hover{opacity:.92}
+.btn-ghost{background:transparent;color:var(--green)}
+.btn-link{display:inline-block;min-height:44px;padding:6px 8px;border:0;background:none;color:var(--green);font:inherit;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;cursor:pointer}
+.center{display:block;margin:6px auto 0}
+
+
+.progress-wrap{margin:0 0 16px}
+.progress-label{margin:0 0 6px;font-size:16px;color:var(--muted)}
+.progress{height:3px;background:#dde2dd;border-radius:3px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--gold);transition:width .45s ease}
+.nav{display:flex;gap:10px;margin-top:10px}
+.nav .btn{flex:1;width:auto}
+.nav .btn-ghost{flex:0 0 34%}
+
+
+.page-title{font-size:26px;margin:4px 0 2px;line-height:1.4;outline:none;text-wrap:balance}
+.sum-intro{color:var(--muted);font-size:16px}
+.sum-sec{background:var(--paper);border-top:2px solid var(--gold);border-radius:4px 4px 14px 14px;padding:14px 16px 4px;margin:0 0 14px}
+.sum-sec h3{margin:0 0 8px;font-size:18px;color:var(--green)}
+.sum-k{margin:0;font-size:16px;color:var(--muted)}
+.sum-v{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sum-empty{color:var(--muted);font-size:16px;margin:0 0 12px}
+.yours{background:var(--green);color:var(--on-green);border-radius:18px;padding:20px;font-size:20px;font-weight:700;text-align:center;margin:22px 0}
+.closing{text-align:center;font-weight:600;font-size:18px;padding:16px 8px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:0 0 24px}
+.actions .btn,.stack .btn{margin-bottom:10px}
+.status{text-align:center;font-size:16px;color:var(--muted);min-height:1.8em;margin:6px 0 0}
+.print-head{display:none}
+
+
+.hist-item{background:var(--paper);border-top:2px solid var(--gold);border-radius:4px 4px 14px 14px;padding:14px 16px 6px;margin:0 0 14px}
+.hist-title{margin:0 0 4px;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+.hist-meta{margin:0 0 4px;font-size:16px;color:var(--muted)}
+.hist-row{display:flex;flex-wrap:wrap;gap:0 14px}
+details.sum-sec{padding-bottom:10px}
+details.sum-sec summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--green);cursor:pointer}
+details.sum-sec textarea{font-size:16px;font-family:'Cairo',Tahoma,sans-serif}
+
+
+.due{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:4px 4px 14px 14px;padding:14px 16px 6px;margin:0 0 18px}
+.due-kicker{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--teal)}
+.due-q{margin:0 0 4px;font-size:18px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.due .note{margin:0 0 10px}
+#revisit-box{padding-bottom:10px}
+#revisit-box .field{margin-bottom:6px}
+
+
+.orig{margin:0 0 18px}
+.orig .sum-v{font-weight:600;margin-bottom:4px}
+.sum-look{border-top-color:var(--teal)}
+#lb-then{margin:0 0 6px}
+
+
+.overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(42,46,43,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .25s ease both}
+.dialog{background:var(--paper);border-radius:18px;padding:22px 20px;max-width:420px;width:100%}
+.dialog h2{margin:0 0 6px;font-size:20px;line-height:1.6}
+.dialog .btn{margin-top:10px}
+
+.foot{text-align:center;font-size:16px;color:var(--muted);padding-top:26px}
+
+
+@media screen{
+  .card,.page-title,.sum-intro,.note,.gentle,label,.label,legend,.progress-label,.hist-item,.due,.sum-sec,.sum-k,.sum-v,.sum-empty,.yours,.closing,.status,.field>p,main>section>p{text-align:center}
+  .card h2::after,.card .gold-line,.gold-line{margin-inline:auto}
+  legend{margin-inline:auto}
+  .chips,.hist-row,.example-bar,.seg{justify-content:center}
+  textarea,input[type=text],input[type=date]{text-align:start}
+  .gentle{border-inline-start:0;border-top:3px solid var(--teal)}
+}
+.back-top{display:block;margin:0 auto 10px;font-size:16px}
+.hist-open{display:inline-block;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:18px;line-height:1.6;text-align:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
+.hist-main{margin:8px 0 2px;min-height:48px;font-size:17px}
+.copy-out{margin:4px 0 12px}
+.copy-out textarea{font-size:16px}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(90vw,420px);background:var(--green);color:var(--on-green);border-radius:16px;padding:14px 22px;font-size:18px;font-weight:700;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:60;animation:fade .25s ease both}
+
+
+@media screen{
+  details.sum-sec summary{justify-content:center;gap:8px;list-style:none}
+  details.sum-sec summary::-webkit-details-marker{display:none}
+  details.sum-sec summary::after{content:"";width:8px;height:8px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+  details.sum-sec[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+  #lb-again{display:block;margin:0 auto}
+}
+
+.sum-v,.due-q,.hist-open,#confirm-text,textarea,input[type=text]{unicode-bidi:plaintext}
+
+
+#selftest{position:fixed;left:8px;right:8px;bottom:8px;max-width:504px;max-height:46vh;margin:0 auto;overflow:auto;background:var(--paper);border:1px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.8;z-index:99}
+#selftest p{margin:0}
+#selftest .st-head{font-weight:700;border-bottom:1px solid var(--gold);margin-bottom:4px}
+#selftest .st-fail{font-weight:700;border-inline-start:3px solid var(--ink);padding-inline-start:8px}
+
+
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.5}
+  .app{max-width:none;min-height:0;display:block;padding:0}
+  .screen{animation:none}
+  .top,.no-print,.nav,.progress-wrap,.overlay,#selftest{display:none!important}
+  .print-head{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;border-bottom:1pt solid var(--gold);padding-bottom:3pt;margin-bottom:6pt;font-size:9pt;font-weight:700}
+  .page-title{font-size:15pt;margin:0}
+  .sum-intro{font-size:8.5pt;margin:0 0 6pt}
+  #summary-body{column-count:2;column-gap:8mm}
+  .sum-sec{break-inside:avoid;page-break-inside:avoid;background:none;border-radius:0;border-top:1pt solid var(--gold);padding:3pt 0 0;margin:0 0 5pt}
+  .sum-look{border-top-color:var(--teal)}
+  .sum-sec h3{font-size:10.5pt;margin:0 0 1pt}
+  .sum-k{font-size:8pt}
+  .sum-v{margin:0 0 3pt}
+  .sum-empty{font-size:8pt;margin:0 0 3pt}
+  .yours{background:none;color:var(--ink);border:1pt solid var(--green);border-radius:6pt;padding:5pt;font-size:11.5pt;margin:6pt 0 5pt;break-inside:avoid}
+  .closing{font-size:10pt;padding:4pt;margin:0;break-inside:avoid}
+  .foot{padding-top:5pt;font-size:8pt}
+}
+</style>
+<style>
+.dmS-bar{max-width:760px;margin:10px auto 0;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font:14px/1.6 'Cairo',Tahoma,sans-serif}
+.dmS-banner{width:calc(100% - 24px);max-width:760px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#e7f0ec;color:#22302a;font:15px/1.7 'Cairo',Tahoma,sans-serif}
+.dmS-bar button{font:600 14px/1 'Cairo',Tahoma,sans-serif;min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid #c9d3ce;background:#fff;color:#2f5547;cursor:pointer}
+.dmS-bar button[aria-pressed="true"]{background:#2f5547;color:#fff;border-color:#2f5547}
+.dmS-label{display:block;margin:18px 0 8px;font:700 14px/1.4 'Cairo',Tahoma,sans-serif;color:#2f5547}
+.dmS-gap{margin:18px 0;padding:22px 16px;border:2px dashed #b9c6bf;border-radius:16px;text-align:center;background:repeating-linear-gradient(135deg,#f6f8f7 0 12px,#eef2f0 12px 24px);font-family:'Cairo',Tahoma,sans-serif}
+.dmS-gap b{display:block;font-size:18px;color:#22302a;margin-bottom:6px}
+.dmS-gap p{margin:0 0 12px;color:#4d5c55}
+.dmS-cta{display:inline-block;min-height:44px;padding:11px 18px;border-radius:12px;background:#2f5547;color:#fff !important;text-decoration:none;font-weight:700}
+.dmS-end{width:calc(100% - 24px);max-width:760px;margin:20px auto 30px;padding:20px 16px;border-radius:16px;background:#fff;border:1px solid #dcd6cb;text-align:center;font:15px/1.7 'Cairo',Tahoma,sans-serif;color:#22302a}
+.dmS-end h2{font-size:19px;margin:0 0 8px}
+.dmS-end p{margin:0 0 12px;color:#4d5c55}
+.dmS-static button,.dmS-static input,.dmS-static textarea,.dmS-static select,.dmS-static a:not(.dmS-cta){pointer-events:none}
+.dmS-static button,.dmS-static input,.dmS-static textarea,.dmS-static select{font-family:'Cairo',Tahoma,sans-serif}
+.dmS-static [hidden]{display:none !important}
+.dmS-static button:disabled{opacity:1}
+.dmS-static textarea{resize:none}
+.dmS-static *{animation:none !important;transition:none !important}
+.dmS-static .app{padding-bottom:0;min-height:0}
+.dmS-doc{position:static !important;inset:auto !important;display:block !important;height:auto !important;max-height:none !important;overflow:visible !important;background:none !important;z-index:auto !important;padding:0 !important}
+.dmS-lang[hidden]{display:none !important}
+.dmS-static main>.hint,.dmS-static main>.acts{margin-bottom:8px}
+@media (max-width:460px){.dmS-odd .summary>.sum:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:600px){
+.dmS-stack,.dmS-stack tbody,.dmS-stack tr{display:block;width:100%}
+.dmS-stack thead{display:none}
+.dmS-stack tr{border:1px solid #d3d9d3;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.dmS-static .dmS-stack td{border:0;padding:3px 0;width:100%;display:flex;gap:10px;font-size:14px;overflow-wrap:break-word;word-break:normal;text-align:start}
+.dmS-stack td::before{content:attr(data-l);flex:0 0 92px;font-weight:700;color:#4d5c55}
+}
+@media print{.dmS-bar,.dmS-banner,.dmS-gap,.dmS-end{display:none}}
+</style>
+</head>
+<body>
+<div class="dmS-bar"><span id="dmS-g"><span data-ar-m="الكلام معايا بصيغة:" data-ar-f="الكلام معايا بصيغة:" data-en="">الكلام معايا بصيغة:</span> <button type="button" data-g="m" aria-pressed="true">أنت</button> <button type="button" data-g="f" aria-pressed="false">أنتِ</button></span><button type="button" data-lang="1"><span data-ar-m="English" data-ar-f="English" data-en="عربي">English</span></button></div>
+<p class="dmS-banner"><b><span data-ar-m="تجربة:" data-ar-f="تجربة:" data-en="Demo:">تجربة:</span></b> <span data-ar-m="بتتفرج على تفكير «سلمى»، شخصية خيالية" data-ar-f="بتتفرجي على تفكير «سلمى»، شخصية خيالية" data-en="you are watching the thinking of «Salma», a fictional person">بتتفرج على تفكير «سلمى»، شخصية خيالية</span></p>
+<section class="dmS-lang dmS-static" data-l="ar" lang="ar" dir="rtl"><div class="app"><header class="top">
+  <p class="brand">فكّر قبل ما تقرر</p>
+  
+  
+</header>
+
+<main>
+<span class="dmS-label">البداية</span>
+
+
+<div class="progress-wrap">
+  <p class="progress-label">خطوة 1 من 7</p>
+  <div class="progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><div class="progress-bar" style="width: 14.2857%;"></div></div>
+</div><section class="screen step">
+    <div class="card">
+    <h2 tabindex="-1">القرار</h2>
+    <p class="q">إيه القرار اللي محتاجة تفكري فيه؟</p>
+    <p class="hint">اكتبيه زي ما هو في دماغك. سطر واحد كفاية.</p>
+  </div>
+  <div class="field">
+    <label>القرار في سطر واحد</label>
+    <textarea rows="2" readonly="" tabindex="-1">أقبل الشغل اللي جالي في القاهرة… ولا أفضل في إسكندرية؟</textarea>
+  </div>
+  
+  <div class="field">
+    <label><span>المفروض تقرري قبل إمتى؟</span> <span class="opt">(اختياري)</span></label>
+    <input type="text" placeholder="مثلاً: آخر الشهر" value="الشركة مستنية ردّي قبل يوم الخميس" readonly="" tabindex="-1">
+  </div>
+</section>
+<div class="progress-wrap">
+  <p class="progress-label">خطوة 2 من 7</p>
+  <div class="progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="2"><div class="progress-bar" style="width: 28.5714%;"></div></div>
+</div><section class="screen step">
+    <div class="card">
+    <h2 tabindex="-1">مين مستعجلك؟</h2>
+    <p class="q">فيه حاجة بتزقّك تقرري دلوقتي؟</p>
+    <p class="hint">القرار اللي بيتاخد تحت ضغط واستعجال… تمنه بييجي بعدين.</p>
+  </div>
+  <div class="field">
+    <p class="label"><span>مين أو إيه اللي مستعجلك؟</span> <span class="opt">(ينفع أكتر من واحدة)</span></p>
+    <div class="chips"><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">حد معيّن</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="true">الفلوس</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">السن</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="true">الناس</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="true">فرصة ممكن تروح</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">أنا اللي مستعجلة نفسي</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">مفيش حد مستعجلني</button></div>
+  </div>
+  <div class="field">
+    <label>احكي أكتر لو حابة</label>
+    <textarea rows="3" readonly="" tabindex="-1">الشركة عايزة رد في أسبوع. ماما شايفة السفر بدري عليّا. وصحابي بيقولوا فرصة زي دي مش بتيجي مرتين.</textarea>
+  </div>
+</section>
+
+<div class="dmS-gap"><b>الطريق كامل في الأداة</b><p>الخطوات اللي بين البداية والنتيجة موجودة في الأداة الكاملة بس.</p><a class="dmS-cta" href="../../ar/tools/#waitlist-decision"><span data-ar-m="انضم لقائمة الانتظار" data-ar-f="انضمي لقائمة الانتظار" data-en="Join the waitlist">انضم لقائمة الانتظار</span></a></div>
+<span class="dmS-label">النتيجة</span>
+
+
+<section class="screen">
+    <div class="print-head"><span>فكّر قبل ما تقرر</span><span>(مثال خيالي: سلمى، 26 سنة)</span></div>
+  
+  <h2 class="page-title" tabindex="-1">خلاصة تفكيرك</h2>
+  <p class="sum-intro"><span>كل اللي كتبتيه، في صفحة واحدة. من غير حكم ومن غير نتيجة.</span> <span>اتكتبت يوم 22 ديسمبر 2026.</span></p>
+  <div><section class="sum-sec"><h3>1. القرار</h3><p class="sum-k">القرار</p><p class="sum-v">أقبل الشغل اللي جالي في القاهرة… ولا أفضل في إسكندرية؟</p><p class="sum-k">المفروض يتقرر قبل</p><p class="sum-v">الشركة مستنية ردّي قبل يوم الخميس</p></section><section class="sum-sec"><h3>2. مين مستعجلك؟</h3><p class="sum-k">اللي مستعجلني</p><p class="sum-v">الفلوس، الناس، فرصة ممكن تروح</p><p class="sum-k">بالتفصيل</p><p class="sum-v">الشركة عايزة رد في أسبوع. ماما شايفة السفر بدري عليّا. وصحابي بيقولوا فرصة زي دي مش بتيجي مرتين.</p></section><section class="sum-sec"><h3>3. "لازم"؟</h3><p class="sum-k">أنا محتاجة</p><p class="sum-v">شغل أكبر فيه وأتعلم منه حاجة جديدة</p><p class="sum-k">وخايفة من</p><p class="sum-v">الندم لو سبت الفرصة… ومن الوحدة في مدينة مش مدينتي</p></section><section class="sum-sec"><h3>4. حاسة بإيه بالضبط؟</h3><p class="sum-k">حاسة بـ</p><p class="sum-v">متحمسة، خايفة، متلخبطة، حاسة بالذنب، مشدودة بين مكانين</p></section><section class="sum-sec"><h3>5. صوتك ولا أصواتهم؟</h3><p class="sum-k">اللي أنا عايزاه</p><p class="sum-v">عايزة أجرّب أعيش لوحدي وأشوف هقدر على إيه. وعايزة البحر يفضل قريب مني.</p><p class="sum-k">اللي الناس عايزاه مني / هيقولوه</p><p class="sum-v">ماما: "البنت مكانها جنب أهلها." صحابي: "اللي يسيب فرصة زي دي مش عارف مصلحته."</p></section><section class="sum-sec"><h3>6. التمن</h3><p class="sum-k">لو عملته · دلوقتي</p><p class="sum-v">هبعد عن أهلي وصحابي، والإيجار هياخد نص المرتب.</p><p class="sum-k">لو عملته · بعد سنة</p><p class="sum-v">ممكن أبقى تعبانة من الزحمة والوحدة… وممكن أبقى اتعودت واتبسطت. مش عارفة.</p><p class="sum-k">لو معملتوش · دلوقتي</p><p class="sum-v">هفضل في نفس الشغل ونفس المرتب… وإحساس الوقوف في مكاني هيكبر.</p><p class="sum-k">لو معملتوش · بعد سنة</p><p class="sum-v">ممكن أفضل أسأل نفسي: كان هيحصل إيه لو روحت؟</p></section><section class="sum-sec"><h3>7. نفسك بعد سنة</h3><p class="sum-k">لو عملته… نفسي بعد سنة هتبقى فخورة بيا؟</p><p class="sum-v">آه</p><p class="sum-k">ولو معملتوش؟</p><p class="sum-v">مش متأكدة</p><p class="sum-k">ليه</p><p class="sum-v">عشان هبقى جرّبت بنفسي… حتى لو رجعت إسكندرية بعد كدا.</p></section><section class="sum-sec"><h3>أول خطوة صغيرة</h3><p class="sum-k">الخطوة</p><p class="sum-v">أكلّم حد شغال في الشركة دي وأسأله يومه بيبقى عامل إزاي بجد.</p></section></div>
+  <p class="yours">القرار قرارك. أنتِ دلوقتي شايفاه أوضح.</p>
+  <p class="closing">اسعي للّي تستاهليه، مش اللي سهل توصليله</p>
+  <div class="sum-sec stack no-print">
+        <p class="due-kicker">قبل ما تقرري</p>
+    <h3>القرار دا ينفع يستنى ليلة؟</h3>
+    <p>كتبتِ إن فيه حاجة بتزقّك. أحيانًا ليلة نوم بتفصل بين صوتك وصوت الزقّة.</p>
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">خلّي يوم الرجوع بكرة</button>
+    
+  </div>
+  <div class="sum-sec stack no-print">
+        <h3>أول خطوة صغيرة</h3>
+    <div class="field">
+      <label>لو قررتِ… إيه أصغر خطوة تقدري تعمليها الأسبوع دا؟</label>
+      <p class="note">مش لازم تكتبيها. ولو كتبتيها… هي صغيرة كفاية إنك تقدري تبدأي فيها بكرة؟</p>
+      <textarea rows="3" readonly="" tabindex="-1">أكلّم حد شغال في الشركة دي وأسأله يومه بيبقى عامل إزاي بجد.</textarea>
+    </div>
+  </div>
+  <div class="sum-sec stack no-print">
+        <h3>يوم ترجعي فيه للقرار دا</h3>
+    <p>اختاري أي يوم يناسبك ترجعي فيه للخلاصة دي… وتشوفي حصل إيه.</p>
+    <div class="field">
+      <label>اليوم</label>
+      <input type="date" min="2026-12-22" value="2027-01-05" readonly="" tabindex="-1">
+    </div>
+    <p class="note">يعني يوم 5 يناير 2027 · بعد 14 يوم.</p>
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">حطيه في ⁨Google Calendar⁩</button>
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">نزّلي ملف التذكير (لأي تقويم تاني)</button>
+    
+    <p class="note">الأداة مبتبعتش إشعارات، والتذكير مفيهوش ولا كلمة من قرارك.</p>
+    
+    
+  </div>
+  <div></div>
+  <div class="actions no-print">
+    <button disabled tabindex="-1" type="button" class="btn">انسخي الخلاصة</button>
+        <button disabled tabindex="-1" type="button" class="btn btn-ghost">نسخة للـ ⁨coach⁩ بتاعي</button>
+    
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">اطبعي أو احفظي ⁨PDF⁩</button>
+    
+    
+    
+    
+    
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">فكّر قبل ما تقرر · آية مصطفى</footer></div></section>
+<section class="dmS-lang dmS-static" data-l="en" lang="en" dir="ltr" hidden><div class="app"><header class="top">
+  <p class="brand">Reflect Before You Decide</p>
+  
+  
+</header>
+
+<main>
+<span class="dmS-label">The start</span>
+
+
+<div class="progress-wrap">
+  <p class="progress-label">Step 1 of 7</p>
+  <div class="progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><div class="progress-bar" style="width: 14.2857%;"></div></div>
+</div><section class="screen step">
+    <div class="card">
+    <h2 tabindex="-1">The decision</h2>
+    <p class="q">What is the decision you need to think about?</p>
+    <p class="hint">Write it the way it sits in your head. One line is enough.</p>
+  </div>
+  <div class="field">
+    <label>The decision in one line</label>
+    <textarea rows="2" readonly="" tabindex="-1">Do I take the job I was offered in Cairo… or stay in Alexandria?</textarea>
+  </div>
+  
+  <div class="field">
+    <label><span>When do you have to decide by?</span> <span class="opt">(optional)</span></label>
+    <input type="text" placeholder="For example: the end of the month" value="The company is waiting for my answer before Thursday" readonly="" tabindex="-1">
+  </div>
+</section>
+<div class="progress-wrap">
+  <p class="progress-label">Step 2 of 7</p>
+  <div class="progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="2"><div class="progress-bar" style="width: 28.5714%;"></div></div>
+</div><section class="screen step">
+    <div class="card">
+    <h2 tabindex="-1">Who is rushing you?</h2>
+    <p class="q">Is something pushing you to decide right now?</p>
+    <p class="hint">A decision taken under pressure and hurry… its price comes later.</p>
+  </div>
+  <div class="field">
+    <p class="label"><span>Who or what is rushing you?</span> <span class="opt">(more than one is fine)</span></p>
+    <div class="chips"><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">A certain person</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="true">Money</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">Age</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="true">People</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="true">A chance that might go</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">I am the one rushing myself</button><button disabled tabindex="-1" class="chip" type="button" aria-pressed="false">Nobody is rushing me</button></div>
+  </div>
+  <div class="field">
+    <label>Say more if you like</label>
+    <textarea rows="3" readonly="" tabindex="-1">The company wants an answer within a week. Mum thinks it’s too early for me to move away. And my friends say a chance like this doesn’t come twice.</textarea>
+  </div>
+</section>
+
+<div class="dmS-gap"><b>The full path is inside the tool</b><p>The steps between the start and the result are only in the full tool.</p><a class="dmS-cta" href="../../tools/#waitlist-decision"><span data-ar-m="انضم لقائمة الانتظار" data-ar-f="انضمي لقائمة الانتظار" data-en="Join the waitlist">انضم لقائمة الانتظار</span></a></div>
+<span class="dmS-label">The result</span>
+
+
+<section class="screen">
+    <div class="print-head"><span>فكّر قبل ما تقرر · Reflect Before You Decide</span><span>(A fictional example: Salma, 26)</span></div>
+  
+  <h2 class="page-title" tabindex="-1">Your thinking, on one page</h2>
+  <p class="sum-intro"><span>Everything you wrote, on one page. No judgment and no score.</span> <span>Written on 22 December 2026.</span></p>
+  <div><section class="sum-sec"><h3>1. The decision</h3><p class="sum-k">The decision</p><p class="sum-v">Do I take the job I was offered in Cairo… or stay in Alexandria?</p><p class="sum-k">To be decided by</p><p class="sum-v">The company is waiting for my answer before Thursday</p></section><section class="sum-sec"><h3>2. Who is rushing you?</h3><p class="sum-k">What is rushing me</p><p class="sum-v">Money, People, A chance that might go</p><p class="sum-k">In detail</p><p class="sum-v">The company wants an answer within a week. Mum thinks it’s too early for me to move away. And my friends say a chance like this doesn’t come twice.</p></section><section class="sum-sec"><h3>3. “I have to”?</h3><p class="sum-k">I need</p><p class="sum-v">A bigger job where I learn something new</p><p class="sum-k">And I’m afraid of</p><p class="sum-v">Regret if I let the chance go… and loneliness in a city that isn’t mine</p></section><section class="sum-sec"><h3>4. What exactly do you feel?</h3><p class="sum-k">I feel</p><p class="sum-v">Excited, Afraid, Confused, Guilty, Pulled between two places</p></section><section class="sum-sec"><h3>5. Your voice or theirs?</h3><p class="sum-k">What I want</p><p class="sum-v">I want to try living on my own and see what I’m capable of. And I want the sea to stay close to me.</p><p class="sum-k">What people want from me / will say</p><p class="sum-v">Mum: “A girl’s place is near her family.” My friends: “Whoever leaves a chance like this doesn’t know what’s good for them.”</p></section><section class="sum-sec"><h3>6. The price</h3><p class="sum-k">If I do it · now</p><p class="sum-v">I’ll be far from my family and friends, and rent will take half my salary.</p><p class="sum-k">If I do it · after a year</p><p class="sum-v">I might be worn out by the crowds and the loneliness… or I might have got used to it and be happy. I don’t know.</p><p class="sum-k">If I don’t · now</p><p class="sum-v">I’ll stay in the same job on the same salary… and the feeling of standing still will grow.</p><p class="sum-k">If I don’t · after a year</p><p class="sum-v">I might keep asking myself: what would have happened if I had gone?</p></section><section class="sum-sec"><h3>7. Your self, a year from now</h3><p class="sum-k">If I do it… will my self a year from now be proud of me?</p><p class="sum-v">Yes</p><p class="sum-k">And if I don’t?</p><p class="sum-v">Not sure</p><p class="sum-k">Why</p><p class="sum-v">Because I’ll have tried it myself… even if I come back to Alexandria afterwards.</p></section><section class="sum-sec"><h3>The first small step</h3><p class="sum-k">The step</p><p class="sum-v">Call someone who works at that company and ask what their day is really like.</p></section></div>
+  <p class="yours">The decision is yours. You see it more clearly now.</p>
+  <p class="closing">Go after what you deserve, not what is easy to reach</p>
+  <div class="sum-sec stack no-print">
+        <p class="due-kicker">Before you decide</p>
+    <h3>Can this decision wait one night?</h3>
+    <p>You wrote that something is pushing you. Sometimes one night’s sleep is what separates your voice from the voice of the push.</p>
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">Make the day to come back tomorrow</button>
+    
+  </div>
+  <div class="sum-sec stack no-print">
+        <h3>The first small step</h3>
+    <div class="field">
+      <label>If you decide… what is the smallest step you could take this week?</label>
+      <p class="note">You don’t have to write it. If you do… is it small enough that you could start it tomorrow?</p>
+      <textarea rows="3" readonly="" tabindex="-1">Call someone who works at that company and ask what their day is really like.</textarea>
+    </div>
+  </div>
+  <div class="sum-sec stack no-print">
+        <h3>A day to come back to this decision</h3>
+    <p>Pick any day that suits you to come back to this page… and see what happened.</p>
+    <div class="field">
+      <label>The day</label>
+      <input type="date" min="2026-12-22" value="2027-01-05" readonly="" tabindex="-1">
+    </div>
+    <p class="note">That is 5 January 2027 · 14 days from now.</p>
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">Add it to Google Calendar</button>
+    <button disabled tabindex="-1" type="button" class="btn btn-ghost">Download a reminder file (for any other calendar)</button>
+    
+    <p class="note">The tool sends no notifications, and the reminder carries not one word of your decision.</p>
+    
+    
+  </div>
+  <div></div>
+  <div class="actions no-print">
+    <button disabled tabindex="-1" type="button" class="btn">Copy the summary</button>
+        <button disabled tabindex="-1" type="button" class="btn btn-ghost">A copy for my coach</button>
+    
+    
+    
+    
+    
+    
+    
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">فكّر قبل ما تقرر · Reflect Before You Decide · Aya Moustafa</footer></div></section>
+<div class="dmS-end"><h2><span data-ar-m="دي كانت سلمى. عايز تشوف قرارك أنت بالوضوح دا؟" data-ar-f="دي كانت سلمى. عايزة تشوفي قرارك أنتِ بالوضوح دا؟" data-en="That was Salma. Want to see your own decision this clearly?">دي كانت سلمى. عايز تشوف قرارك أنت بالوضوح دا؟</span></h2><p><span data-ar-m="الأداة الكاملة بتنزل في يناير. اللي في قائمة الانتظار ليهم خصم 30%." data-ar-f="الأداة الكاملة بتنزل في يناير. اللي في قائمة الانتظار ليهم خصم 30%." data-en="The full tool comes out in January. People on the waitlist get 30% off.">الأداة الكاملة بتنزل في يناير. اللي في قائمة الانتظار ليهم خصم 30%.</span></p><a class="dmS-cta" href="../../ar/tools/#waitlist-decision"><span data-ar-m="انضم لقائمة الانتظار" data-ar-f="انضمي لقائمة الانتظار" data-en="Join the waitlist">انضم لقائمة الانتظار</span></a></div>
+<script>
+/* Still page: language + voice switch only. */
+var CTA_AR = "../../ar/tools/#waitlist-decision", CTA_EN = "../../tools/#waitlist-decision", TITLE = {"ar": "فكّر قبل ما تقرر · تجربة", "en": "Decision Helper · Demo"};
+(function () {
+  var q = location.search, lang = /[?&]lang=en(&|$)/.test(q) ? 'en' : 'ar', g = /[?&]g=f(&|$)/.test(q) ? 'f' : 'm';
+  function cta() {   // the Arabic page opens in the form chosen here
+    if (lang === 'en') return CTA_EN;
+    var p = CTA_AR.split('#');
+    return p[0] + '?g=' + g + (p[1] ? '#' + p[1] : '');
+  }
+  function paint() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = TITLE[lang];
+    document.querySelectorAll('[data-ar-m]').forEach(function (e) {
+      if (lang === 'ar') e.textContent = e.getAttribute('data-ar-' + g);
+      else if (e.hasAttribute('data-en')) e.textContent = e.getAttribute('data-en');
+    });
+    document.querySelectorAll('.dmS-lang').forEach(function (s) { s.hidden = s.getAttribute('data-l') !== lang; });
+    document.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === g)); });
+    document.getElementById('dmS-g').hidden = lang !== 'ar';
+    document.querySelectorAll('.dmS-cta').forEach(function (a) { a.setAttribute('href', cta()); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-g],[data-lang]'); if (!b) return;
+    if (b.hasAttribute('data-g')) g = b.getAttribute('data-g'); else lang = lang === 'ar' ? 'en' : 'ar';
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+
+<title>باقاتي وجلساتي · تجربة</title><link rel="preload" href="../../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/cairo.css?v=20261225b2"><style>
+
+:root{
+  --bg:#f3f4f0; --paper:#ffffff; --ink:#24302a; --muted:#59645d; --line:#d3d9d3; --soft:#e8ece8;
+  --green:#2f5547; --on-green:#ffffff; --gold:#c18a3f; --teal:#2f5547; --accent:#2f5547;
+  --due:#85550c; --due-bg:#f7ecd9; --late:#a3452f; --late-bg:#f6e1da; --ok:#276a43; --ok-bg:#dff0e5; --wait:#2f5547; --wait-bg:#e0eeee; --gone:#5a5f5b;
+  --font:'Cairo',Tahoma,'Segoe UI',Arial,sans-serif;
+}
+@media not all{ :root:not([data-theme="light"]){
+  --bg:#131a16; --paper:#1b241f; --ink:#e6ebe7; --muted:#a2ada5; --line:#34423a; --soft:#223029;
+  --green:#3f7a5d; --on-green:#ffffff; --gold:#d6a25c; --teal:#74b3b7; --accent:#9fd0b4;
+  --due:#e6b96c; --due-bg:#3a2f1c; --late:#ef9a83; --late-bg:#3f2520; --ok:#7fcf9e; --ok-bg:#1e3828; --wait:#8ecbcf; --wait-bg:#1f3536; --gone:#a2ada5; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#131a16; --paper:#1b241f; --ink:#e6ebe7; --muted:#a2ada5; --line:#34423a; --soft:#223029;
+  --green:#3f7a5d; --on-green:#ffffff; --gold:#d6a25c; --teal:#74b3b7; --accent:#9fd0b4;
+  --due:#e6b96c; --due-bg:#3a2f1c; --late:#ef9a83; --late-bg:#3f2520; --ok:#7fcf9e; --ok-bg:#1e3828; --wait:#8ecbcf; --wait-bg:#1f3536; --gone:#a2ada5; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.app{max-width:720px;margin:0 auto;padding-block:12px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.4;text-wrap:balance}
+p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:21px;color:var(--accent);min-width:0}
+.brand small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.topbtns{display:flex;gap:6px;flex-wrap:wrap}
+.pill{min-height:40px;padding:2px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--accent);font-weight:600;cursor:pointer}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:8px 12px;border:1px dashed var(--teal);border-radius:12px;font-size:14px;color:var(--muted)}
+.badge{background:var(--teal);color:#fff;font-weight:700;border-radius:999px;padding:0 10px;font-size:13px}
+.linkbtn{border:0;background:none;padding:6px 4px;color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer;min-height:40px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 4px;margin:14px 0;border-bottom:1px solid var(--line)}
+.tab{flex:1 1 auto;min-height:44px;padding:4px 5px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab .n{display:inline-block;min-width:22px;margin-inline-start:4px;padding:0 6px;border-radius:999px;background:var(--due-bg);color:var(--due);font-size:12px;line-height:20px}
+.hint{font-size:13px;color:var(--muted)}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);text-align:center}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:28px}
+.status{font-size:14px;color:var(--muted);min-height:1.7em}
+.welcome{background:var(--wait-bg);border-radius:12px;padding:10px 12px;margin:0 0 12px;display:grid;gap:2px;font-size:14px}
+.welcome b{font-size:15px}
+
+
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 12px}
+.strip div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 1px;text-align:center;min-width:0;overflow:hidden}
+.strip div.now{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.strip .dn{display:block;font-size:11px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.strip b{display:block;font-size:15px;line-height:1.3}
+.strip .ct{display:block;font-size:11px;line-height:1.5;min-height:17px;color:var(--accent);font-weight:700;white-space:nowrap}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.sum{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.sum b{display:block;font-size:22px;line-height:1.3}
+.sum span{font-size:12px;color:var(--muted)}
+.group{margin:18px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.group h2{font-size:17px;min-width:0}
+.group .c{font-size:13px;color:var(--muted)}
+.rows{display:grid;gap:8px}
+.row{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;min-width:0}
+.row.due{border-inline-start:4px solid var(--due)} .row.late{border-inline-start:4px solid var(--late)} .row.wait{border-inline-start:4px solid var(--wait)} .row.ok{border-inline-start:4px solid var(--ok)}
+.top1{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.who{font-weight:700;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:start;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;min-width:0}
+.when{font-size:13px;color:var(--muted)}
+.what{font-size:14px}
+.ticks,.filters{display:flex;flex-wrap:wrap;gap:6px}
+.tick{min-height:40px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.tick[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 14px;border:1px solid var(--green);border-radius:12px;background:var(--green);color:var(--on-green);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.btn.small{min-height:40px;font-size:14px;padding:2px 12px}
+.btn.warn{background:transparent;border-color:var(--late);color:var(--late)}
+.btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.chip{display:inline-block;border-radius:999px;padding:0 10px;font-size:12px;font-weight:700;line-height:22px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.due{background:var(--due-bg);color:var(--due)} .chip.late{background:var(--late-bg);color:var(--late)} .chip.wait{background:var(--wait-bg);color:var(--wait)} .chip.gone{background:var(--soft);color:var(--gone)}
+.waitbox{background:var(--soft);border-radius:10px;padding:8px 10px;display:grid;gap:6px}
+
+
+.meter{display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));gap:3px;margin-top:2px}
+.meter i{height:10px;border-radius:3px;background:var(--soft)}
+.meter i.h{background:var(--green)} .meter i.o{background:var(--due)} .meter i.x{background:var(--late)}
+.clist{display:grid;gap:8px}
+.ccard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;cursor:pointer;text-align:start;width:100%;min-width:0}
+.ccard .nm{font-weight:700;min-width:0}
+.ccard .line2{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+
+.sheet{display:grid;gap:12px}
+.back{justify-self:start}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;min-width:0}
+.sec h3{font-size:16px}
+.kv{display:grid;grid-template-columns:fit-content(58%) minmax(0,1fr);gap:2px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;min-width:0}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-weight:600;font-size:14px}
+input[type=text],input[type=tel],input[type=email],input[type=search],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.6}
+input[type=file]{width:100%;min-width:0;font-size:14px}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--green)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.slist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;border-inline-start:2px solid var(--line);padding-inline-start:10px;font-size:14px;min-width:0}
+.slist .d{display:block;font-size:12px;color:var(--muted)}
+.slist .k{font-weight:700;min-width:0}
+.sbox{grid-column:1 / -1;display:grid;gap:8px;background:var(--soft);border-radius:10px;padding:10px;min-width:0}
+.sbox select{min-height:40px}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tasks li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:0;padding:0;font-size:14px}
+.tasks .done{text-decoration:line-through;color:var(--muted)}
+.pay{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:14px;border-bottom:1px dashed var(--line);padding:4px 0}
+.out{width:100%;min-height:120px;font-family:'Cairo',Tahoma,sans-serif;font-size:13px;direction:ltr;text-align:left}
+.funnel{display:grid;gap:6px}
+.funnel div{display:flex;justify-content:space-between;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rules{margin:0;padding-inline-start:18px;display:grid;gap:4px;font-size:14px}
+
+.overlay{position:fixed;inset:0;background:rgba(20,26,22,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.dialog{background:var(--paper);border-radius:16px;padding:18px;max-width:480px;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;display:grid;gap:10px}
+.savebar{margin:10px 0 0;padding:8px 12px;border:1px solid var(--late);border-radius:12px;background:var(--late-bg);color:var(--late);font-weight:700;font-size:14px}
+.dialog h2{font-size:19px}
+.dialog textarea{min-height:190px;font-size:15px}
+
+
+#paper{background:#fff;color:#16201b;max-width:800px;margin:0 auto;padding:16px;min-height:100vh}
+#paper .pbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+#paper .pbar .btn.ghost{color:#2f5547;border-color:#b9c2ba}
+#paper h1{font-size:22px;border-bottom:2px solid #c18a3f;padding-bottom:6px}
+#paper h2{font-size:16px;margin:16px 0 4px}
+#paper .pmeta{font-size:13px;color:#4a554e}
+#paper table{width:100%;border-collapse:collapse;font-size:13px}
+#paper th,#paper td{border-bottom:1px solid #cfd5cf;padding:5px 6px;text-align:start;vertical-align:top}
+#paper th{color:#4a554e;font-weight:700}
+#paper ol{margin:0;padding-inline-start:20px;font-size:14px}
+#paper .kv dt{color:#4a554e}
+#paper .sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;font-size:13px}
+#paper .sign div{border-top:1px solid #16201b;padding-top:4px}
+body.has-paper{background:#fff}
+body.has-paper .app{display:none}
+@page{size:A4;margin:14mm}
+@media print{
+  body.has-paper .app,.overlay,.noprint,#selftest{display:none!important}
+  #paper{padding:0;max-width:none;min-height:0}
+  #paper table{break-inside:auto} #paper tr{break-inside:avoid}
+}
+#selftest{position:fixed;left:8px;right:8px;bottom:8px;max-height:46vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7;z-index:99}
+#selftest .f{font-weight:700;color:var(--late)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.dmS-bar{max-width:760px;margin:10px auto 0;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font:14px/1.6 'Cairo',Tahoma,sans-serif}
+.dmS-banner{width:calc(100% - 24px);max-width:760px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#e7f0ec;color:#22302a;font:15px/1.7 'Cairo',Tahoma,sans-serif}
+.dmS-bar button{font:600 14px/1 'Cairo',Tahoma,sans-serif;min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid #c9d3ce;background:#fff;color:#2f5547;cursor:pointer}
+.dmS-bar button[aria-pressed="true"]{background:#2f5547;color:#fff;border-color:#2f5547}
+.dmS-label{display:block;margin:18px 0 8px;font:700 14px/1.4 'Cairo',Tahoma,sans-serif;color:#2f5547}
+.dmS-gap{margin:18px 0;padding:22px 16px;border:2px dashed #b9c6bf;border-radius:16px;text-align:center;background:repeating-linear-gradient(135deg,#f6f8f7 0 12px,#eef2f0 12px 24px);font-family:'Cairo',Tahoma,sans-serif}
+.dmS-gap b{display:block;font-size:18px;color:#22302a;margin-bottom:6px}
+.dmS-gap p{margin:0 0 12px;color:#4d5c55}
+.dmS-cta{display:inline-block;min-height:44px;padding:11px 18px;border-radius:12px;background:#2f5547;color:#fff !important;text-decoration:none;font-weight:700}
+.dmS-end{width:calc(100% - 24px);max-width:760px;margin:20px auto 30px;padding:20px 16px;border-radius:16px;background:#fff;border:1px solid #dcd6cb;text-align:center;font:15px/1.7 'Cairo',Tahoma,sans-serif;color:#22302a}
+.dmS-end h2{font-size:19px;margin:0 0 8px}
+.dmS-end p{margin:0 0 12px;color:#4d5c55}
+.dmS-static button,.dmS-static input,.dmS-static textarea,.dmS-static select,.dmS-static a:not(.dmS-cta){pointer-events:none}
+.dmS-static button,.dmS-static input,.dmS-static textarea,.dmS-static select{font-family:'Cairo',Tahoma,sans-serif}
+.dmS-static [hidden]{display:none !important}
+.dmS-static button:disabled{opacity:1}
+.dmS-static textarea{resize:none}
+.dmS-static *{animation:none !important;transition:none !important}
+.dmS-static .app{padding-bottom:0;min-height:0}
+.dmS-doc{position:static !important;inset:auto !important;display:block !important;height:auto !important;max-height:none !important;overflow:visible !important;background:none !important;z-index:auto !important;padding:0 !important}
+.dmS-lang[hidden]{display:none !important}
+.dmS-static main>.hint,.dmS-static main>.acts{margin-bottom:8px}
+@media (max-width:460px){.dmS-odd .summary>.sum:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:600px){
+.dmS-stack,.dmS-stack tbody,.dmS-stack tr{display:block;width:100%}
+.dmS-stack thead{display:none}
+.dmS-stack tr{border:1px solid #d3d9d3;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.dmS-static .dmS-stack td{border:0;padding:3px 0;width:100%;display:flex;gap:10px;font-size:14px;overflow-wrap:break-word;word-break:normal;text-align:start}
+.dmS-stack td::before{content:attr(data-l);flex:0 0 92px;font-weight:700;color:#4d5c55}
+}
+@media print{.dmS-bar,.dmS-banner,.dmS-gap,.dmS-end{display:none}}
+</style>
+</head>
+<body>
+<div class="dmS-bar"><span id="dmS-g"><span data-ar-m="الكلام معايا بصيغة:" data-ar-f="الكلام معايا بصيغة:" data-en="">الكلام معايا بصيغة:</span> <button type="button" data-g="m" aria-pressed="true">أنت</button> <button type="button" data-g="f" aria-pressed="false">أنتِ</button></span><button type="button" data-lang="1"><span data-ar-m="English" data-ar-f="English" data-en="عربي">English</span></button></div>
+<p class="dmS-banner"><b><span data-ar-m="تجربة:" data-ar-f="تجربة:" data-en="Demo:">تجربة:</span></b> <span data-ar-m="كل الأسماء والأرقام هنا خيالية." data-ar-f="كل الأسماء والأرقام هنا خيالية." data-en="every name and number here is made up.">كل الأسماء والأرقام هنا خيالية.</span></p>
+<section class="dmS-lang dmS-static" data-l="ar" lang="ar" dir="rtl"><div class="app"><header class="top">
+    <p class="brand"><span id="brand-name-ar0">باقاتي وجلساتي</span><small id="brand-sub-ar0">كل عميل: اتعمل كام، فاضل كام، والدفعة اللي جاية إمتى</small></p>
+    <span class="topbtns"></span>
+  </header>
+<div class="exbar" id="exbar-ar0">
+    <span class="badge" id="ex-badge-ar0">مثال</span>
+    <span id="ex-who-ar0">مريم، ⁨coach⁩ · شخصية خيالية، وكل العملاء هنا متألّفين</span>
+    
+  </div>
+<main>
+<span class="dmS-label">البداية</span>
+<div class="strip"><div class="now" title="الأحد 20 ديسمبر"><span class="dn">حد</span><b>20</b><span class="ct">● 1</span></div><div title="الاتنين 21 ديسمبر"><span class="dn">اتنين</span><b>21</b><span class="ct">● 2</span></div><div title="التلات 22 ديسمبر"><span class="dn">تلات</span><b>22</b><span class="ct"></span></div><div title="الأربع 23 ديسمبر"><span class="dn">أربع</span><b>23</b><span class="ct"></span></div><div title="الخميس 24 ديسمبر"><span class="dn">خميس</span><b>24</b><span class="ct">● 1</span></div><div title="الجمعة 25 ديسمبر"><span class="dn">جمعة</span><b>25</b><span class="ct">● 1</span></div><div title="السبت 26 ديسمبر"><span class="dn">سبت</span><b>26</b><span class="ct"></span></div></div>
+<div class="summary"><div class="sum"><b>5</b><span>جلسات الـ 7 أيام</span></div><div class="sum"><b>1</b><span>لسه هيتبعت</span></div><div class="sum"><b>2</b><span>دفعات قريبة</span></div></div>
+
+<div class="group"><h2>جلسات عدّت ولسه متسجّلتش</h2><span class="c">1</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">يوسف عاطف</button><span class="when">من 3 أيام · 8:00 م</span></div><p class="what">جلسة 5 من 12 · 3 شهور · 12 جلسة <span class="chip gone">تأجيل 1 من 2</span></p><p class="hint">الجلسة دي عدّت ولسه متسجّلتش · الخميس 17 ديسمبر</p><div class="meter" style="--cells:12" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">اتعملت ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">محضرش</button><button disabled tabindex="-1" type="button" class="btn ghost small">لغى في آخر 24 ساعة</button><button disabled tabindex="-1" type="button" class="btn ghost small">اتأجلت بدري</button><button disabled tabindex="-1" type="button" class="btn ghost small">أنا لغيتها</button></div></div></div>
+<div class="group"><h2>جلسات الـ 7 أيام اللي جاية</h2><span class="c">5</span></div>
+<div class="rows"><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">آدم لوران</button><span class="when">انهارده · 3:00 م</span></div><p class="what">جلسة 5 من 6 · باقة على المقاس</p><div class="meter" style="--cells:6" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">اتعملت ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small" aria-pressed="false">لسه مدخلش؟</button><button disabled tabindex="-1" type="button" class="btn ghost small">لغى في آخر 24 ساعة</button><button disabled tabindex="-1" type="button" class="btn ghost small">اتأجلت بدري</button><button disabled tabindex="-1" type="button" class="btn ghost small">أنا لغيتها</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">نادين شريف</button><span class="when">بكرة · 5:30 م</span></div><p class="what">جلسة 4 من 4 · شهرية · 4 جلسات</p><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">رسالة التذكير</button><button disabled tabindex="-1" type="button" class="btn ghost small">لغت في آخر 24 ساعة</button><button disabled tabindex="-1" type="button" class="btn ghost small">اتأجلت بدري</button><button disabled tabindex="-1" type="button" class="btn ghost small">أنا لغيتها</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">يوسف عاطف</button><span class="when">بكرة · 8:00 م</span></div><p class="what">جلسة 6 من 12 · 3 شهور · 12 جلسة <span class="chip gone">تأجيل 1 من 2</span></p><div class="meter" style="--cells:12" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">رسالة التذكير</button><button disabled tabindex="-1" type="button" class="btn ghost small">لغى في آخر 24 ساعة</button><button disabled tabindex="-1" type="button" class="btn ghost small">اتأجلت بدري</button><button disabled tabindex="-1" type="button" class="btn ghost small">أنا لغيتها</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">يوسف عاطف</button><span class="when">الخميس · بعد 4 أيام · 8:00 م</span></div><p class="what">جلسة 7 من 12 · 3 شهور · 12 جلسة <span class="chip gone">تأجيل 1 من 2</span></p><div class="meter" style="--cells:12" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">اتأجلت بدري</button><button disabled tabindex="-1" type="button" class="btn ghost small">أنا لغيتها</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">هالة منصور</button><span class="when">الجمعة · بعد 5 أيام · 6:00 م</span></div><p class="what">جلسة 3 من 4 · شهرية · 4 جلسات</p><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="o"></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">اتأجلت بدري</button><button disabled tabindex="-1" type="button" class="btn ghost small">أنا لغيتها</button></div></div></div>
+<div class="group"><h2>بعد الجلسة: لسه هيتبعت</h2><span class="c">1</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">هالة منصور</button><span class="when">من يومين</span></div><p class="what">جلسة 2 من 4 <span class="chip due">الـ ⁨Recap⁩: عدّى 24 ساعة</span></p><div class="ticks"><button disabled tabindex="-1" type="button" class="tick" aria-pressed="true">✓ الـ ⁨agenda⁩</button><button disabled tabindex="-1" type="button" class="tick" aria-pressed="false">الـ ⁨Recap⁩</button><button disabled tabindex="-1" type="button" class="tick" aria-pressed="false">رسالة منك</button></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">رسالة بعد الجلسة</button></div></div></div>
+<div class="group"><h2>مهام العملاء اللي ميعادها جه</h2><span class="c">1</span></div>
+<div class="rows"><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">هالة منصور</button><span class="when">من يوم واحد</span></div><p class="what">تكتب 3 مواقف قالت فيها «آه» وهي عايزة تقول «لأ»</p><p class="hint">مش متابعة ولا لوم. سؤال واحد في أول الجلسة اللي جاية: إيه اللي وقف في طريقها؟</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">اتعملت ✓</button></div></div></div>
+<div class="group"><h2>جلسات عليّا (تعويض)</h2><span class="c">1</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">هالة منصور</button><span class="chip due">تعويض</span></div><p class="what"><span data-ar-m="ليها جلسة واحدة عليك، ولسه ميعادها متحددش." data-ar-f="ليها جلسة واحدة عليكِ، ولسه ميعادها متحددش.">ليها جلسة واحدة عليك، ولسه ميعادها متحددش.</span></p><p class="hint"><span data-ar-m="لغيت جلسة، والجلسة دي بتاعتها. حددوا ميعادها سوا." data-ar-f="لغيتِ جلسة، والجلسة دي بتاعتها. حددوا ميعادها سوا.">لغيت جلسة، والجلسة دي بتاعتها. حددوا ميعادها سوا.</span></p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">+ جلسة تعويض</button><button disabled tabindex="-1" type="button" class="btn ghost small">تعويض · ⁨WhatsApp⁩</button></div></div></div>
+<div class="group"><h2>الفلوس</h2><span class="c">2</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">يوسف عاطف</button><span class="chip due">الأسبوع دا</span></div><p class="what">4,000 جنيه · الأربع · بعد 3 أيام · 2/2</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">اتدفع ✓</button></div></div><div class="row wait"><div class="top1"><button disabled tabindex="-1" type="button" class="who">آدم لوران</button><span class="chip wait">لسه</span></div><p class="what">200 دولار · الجمعة 18 ديسمبر · 2/3</p><p class="hint"><span data-ar-m="لو لسه: فكّره بيها بهدوء في الجلسة اللي جاية، واتفقوا على يوم." data-ar-f="لو لسه: فكّريه بيها بهدوء في الجلسة اللي جاية، واتفقوا على يوم.">لو لسه: فكّره بيها بهدوء في الجلسة اللي جاية، واتفقوا على يوم.</span></p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">اتدفع ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">رسالة هادية</button></div></div></div>
+<div class="group"><h2>قبل آخر جلسة: كلام التجديد</h2><span class="c">2</span></div>
+<div class="rows"><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">هالة منصور</button><span class="when">الأحد 3 يناير</span></div><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="o"></i><i class=""></i></div><p class="what">فاضل جلستين · الباقة بتخلص يوم الأحد 3 يناير</p><p class="hint"><span data-ar-m="قبل ما تبعت: إيه اللي اتغير عندها من أول جلسة؟ الدعوة سؤال واحد، مش ضغط." data-ar-f="قبل ما تبعتي: إيه اللي اتغير عندها من أول جلسة؟ الدعوة سؤال واحد، مش ضغط.">قبل ما تبعت: إيه اللي اتغير عندها من أول جلسة؟ الدعوة سؤال واحد، مش ضغط.</span></p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">دعوة التجديد</button><button disabled tabindex="-1" type="button" class="btn ghost small">هتكمّل ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">مش هتكمّل</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">آدم لوران</button><span class="when">التلات 19 يناير</span></div><div class="meter" style="--cells:6" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><p class="what">فاضل جلستين · الباقة بتخلص يوم التلات 19 يناير</p><p class="hint"><span data-ar-m="قبل ما تبعت: إيه اللي اتغير عنده من أول جلسة؟ الدعوة سؤال واحد، مش ضغط." data-ar-f="قبل ما تبعتي: إيه اللي اتغير عنده من أول جلسة؟ الدعوة سؤال واحد، مش ضغط.">قبل ما تبعت: إيه اللي اتغير عنده من أول جلسة؟ الدعوة سؤال واحد، مش ضغط.</span></p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">دعوة التجديد</button><button disabled tabindex="-1" type="button" class="btn ghost small">هيكمّل ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">مش هيكمّل</button></div></div></div>
+<div class="group"><h2>باقات مدتها خلصت وفيها جلسات</h2><span class="c">1</span></div>
+<div class="rows"><div class="row wait"><div class="top1"><button disabled tabindex="-1" type="button" class="who">كريم فؤاد</button><span class="chip wait">فيها جلسات</span></div><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><p class="what">مدة الباقة خلصت يوم التلات 15 ديسمبر، وفاضل جلستين.</p><p class="hint">اتفقتوا في الأول على إيه لما المدة تخلص؟ الأداة ماشية على اتفاقك: بتتمد 14 يوم مرة واحدة.</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">تتمد 14 يوم</button><button disabled tabindex="-1" type="button" class="btn ghost small">رسالة هادية</button><button disabled tabindex="-1" type="button" class="btn ghost small"><span data-ar-m="اقفل الباقة" data-ar-f="اقفلي الباقة">اقفل الباقة</span></button></div></div></div>
+<div class="dmS-gap"><b>الطريق كامل في الأداة</b><p>الخطوات اللي بين البداية والنتيجة موجودة في الأداة الكاملة بس.</p><a class="dmS-cta" href="../../ar/tools/#waitlist-session"><span data-ar-m="انضم لقائمة الانتظار" data-ar-f="انضمي لقائمة الانتظار" data-en="Join the waitlist">انضم لقائمة الانتظار</span></a></div>
+<span class="dmS-label">النتيجة</span>
+<div class="sheet"><section class="sec"><div class="top1"><h2>آدم لوران</h2><span class="chip ok">باقة على المقاس</span></div><div class="meter" style="--cells:6" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><dl class="kv"><dt>الجلسات</dt><dd>اتحسب 4 من 6 · فاضل جلستين</dd><dt>اللي جاية</dt><dd>انهارده · 3:00 م</dd><dt>أول يوم في الباقة</dt><dd>الجمعة 20 نوفمبر</dd><dt>آخر يوم في الباقة</dt><dd>التلات 19 يناير</dd><dt>التأجيل</dt><dd>تأجيل 0 من 2</dd><dt>السعر</dt><dd>600 دولار</dd></dl></section><section class="sec"><h3>الجلسات</h3><ul class="slist"><li><span><span class="d">الأحد 22 نوفمبر · 3:00 م</span><span class="k">1 · اتعملت</span></span></li><li><span><span class="d">الأحد 29 نوفمبر · 3:00 م</span><span class="k">2 · اتعملت</span></span></li><li><span><span class="d">الأحد 6 ديسمبر · 3:00 م</span><span class="k">3 · اتعملت</span></span></li><li><span><span class="d">الأحد 13 ديسمبر · 3:00 م</span><span class="k">4 · اتعملت</span></span></li><li><span><span class="d">الأحد 20 ديسمبر · 3:00 م</span><span class="k">5 · جاية</span></span></li><li><span><span class="d">الأحد 27 ديسمبر · 3:00 م</span><span class="k">6 · جاية</span></span></li></ul></section><section class="sec"><h3>الفلوس</h3><div class="pay"><span>الجمعة 20 نوفمبر · 1/3</span><span>200 دولار <span class="chip ok">اتدفع</span></span></div><div class="pay"><span>الجمعة 18 ديسمبر · 2/3</span><span>200 دولار <span class="chip wait">لسه</span></span></div><div class="pay"><span>الجمعة 15 يناير · 3/3</span><span>200 دولار <span class="chip due">جاي</span></span></div><p class="hint">اللي اتدفع: 200 دولار</p><p class="hint" style="font-weight:600">الدفعات اللي وصلت</p><div class="pay"><span>الجمعة 20 نوفمبر · ⁨PayPal⁩</span><span>200 دولار</span></div></section></div>
+</main>
+</div></section>
+<section class="dmS-lang dmS-static" data-l="en" lang="en" dir="ltr" hidden><div class="app"><header class="top">
+    <p class="brand"><span id="brand-name-en0">Session &amp; Package</span><small id="brand-sub-en0">Every client: done, left, and the next payment</small></p>
+    <span class="topbtns"></span>
+  </header>
+<div class="exbar" id="exbar-en0">
+    <span class="badge" id="ex-badge-en0">Example</span>
+    <span id="ex-who-en0">Mariam, a coach · a fictional person, every client here is invented</span>
+    
+  </div>
+<main>
+<span class="dmS-label">The start</span>
+<div class="strip"><div class="now" title="Sun 20 Dec"><span class="dn">Sun</span><b>20</b><span class="ct">● 1</span></div><div title="Mon 21 Dec"><span class="dn">Mon</span><b>21</b><span class="ct">● 2</span></div><div title="Tue 22 Dec"><span class="dn">Tue</span><b>22</b><span class="ct"></span></div><div title="Wed 23 Dec"><span class="dn">Wed</span><b>23</b><span class="ct"></span></div><div title="Thu 24 Dec"><span class="dn">Thu</span><b>24</b><span class="ct">● 1</span></div><div title="Fri 25 Dec"><span class="dn">Fri</span><b>25</b><span class="ct">● 1</span></div><div title="Sat 26 Dec"><span class="dn">Sat</span><b>26</b><span class="ct"></span></div></div>
+<div class="summary"><div class="sum"><b>5</b><span>sessions in 7 days</span></div><div class="sum"><b>1</b><span>still to send</span></div><div class="sum"><b>2</b><span>payments soon</span></div></div>
+
+<div class="group"><h2>Past sessions not marked yet</h2><span class="c">1</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Youssef Atef</button><span class="when">3 days ago · 8:00 PM</span></div><p class="what">Session 5 of 12 · 3 months · 12 sessions <span class="chip gone">Move 1 of 2</span></p><p class="hint">This session has passed and is not marked yet · Thu 17 Dec</p><div class="meter" style="--cells:12" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Held ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">No-show</button><button disabled tabindex="-1" type="button" class="btn ghost small">Cancelled in the last 24 hours</button><button disabled tabindex="-1" type="button" class="btn ghost small">Moved in time</button><button disabled tabindex="-1" type="button" class="btn ghost small">I cancelled</button></div></div></div>
+<div class="group"><h2>Sessions in the next 7 days</h2><span class="c">5</span></div>
+<div class="rows"><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Adam Laurent</button><span class="when">today · 3:00 PM</span></div><p class="what">Session 5 of 6 · Custom package</p><div class="meter" style="--cells:6" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Held ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small" aria-pressed="false">Not here yet?</button><button disabled tabindex="-1" type="button" class="btn ghost small">Cancelled in the last 24 hours</button><button disabled tabindex="-1" type="button" class="btn ghost small">Moved in time</button><button disabled tabindex="-1" type="button" class="btn ghost small">I cancelled</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Nadine Sherif</button><span class="when">tomorrow · 5:30 PM</span></div><p class="what">Session 4 of 4 · Monthly · 4 sessions</p><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Reminder message</button><button disabled tabindex="-1" type="button" class="btn ghost small">Cancelled in the last 24 hours</button><button disabled tabindex="-1" type="button" class="btn ghost small">Moved in time</button><button disabled tabindex="-1" type="button" class="btn ghost small">I cancelled</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Youssef Atef</button><span class="when">tomorrow · 8:00 PM</span></div><p class="what">Session 6 of 12 · 3 months · 12 sessions <span class="chip gone">Move 1 of 2</span></p><div class="meter" style="--cells:12" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Reminder message</button><button disabled tabindex="-1" type="button" class="btn ghost small">Cancelled in the last 24 hours</button><button disabled tabindex="-1" type="button" class="btn ghost small">Moved in time</button><button disabled tabindex="-1" type="button" class="btn ghost small">I cancelled</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Youssef Atef</button><span class="when">Thu · in 4 days · 8:00 PM</span></div><p class="what">Session 7 of 12 · 3 months · 12 sessions <span class="chip gone">Move 1 of 2</span></p><div class="meter" style="--cells:12" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">Moved in time</button><button disabled tabindex="-1" type="button" class="btn ghost small">I cancelled</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Hala Mansour</button><span class="when">Fri · in 5 days · 6:00 PM</span></div><p class="what">Session 3 of 4 · Monthly · 4 sessions</p><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="o"></i><i class=""></i></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">Moved in time</button><button disabled tabindex="-1" type="button" class="btn ghost small">I cancelled</button></div></div></div>
+<div class="group"><h2>After the session: still to send</h2><span class="c">1</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Hala Mansour</button><span class="when">2 days ago</span></div><p class="what">Session 2 of 4 <span class="chip due">Recap: 24 hours have passed</span></p><div class="ticks"><button disabled tabindex="-1" type="button" class="tick" aria-pressed="true">✓ Agenda</button><button disabled tabindex="-1" type="button" class="tick" aria-pressed="false">Recap</button><button disabled tabindex="-1" type="button" class="tick" aria-pressed="false">Your letter</button></div><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">After-session message</button></div></div></div>
+<div class="group"><h2>Client tasks whose date has come</h2><span class="c">1</span></div>
+<div class="rows"><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Hala Mansour</button><span class="when">1 day ago</span></div><p class="what">Write 3 moments she said yes and meant no</p><p class="hint">Not chasing, not blame. One question at the start of the next session: what stood in its way?</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn ghost small">Done ✓</button></div></div></div>
+<div class="group"><h2>Sessions I owe (make-ups)</h2><span class="c">1</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Hala Mansour</button><span class="chip due">Make-up</span></div><p class="what">You owe 1 session, no date set yet.</p><p class="hint">You cancelled a session, so it belongs to them. Agree on a date together.</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">+ Make-up</button><button disabled tabindex="-1" type="button" class="btn ghost small">Make-up · WhatsApp</button></div></div></div>
+<div class="group"><h2>Money</h2><span class="c">2</span></div>
+<div class="rows"><div class="row due"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Youssef Atef</button><span class="chip due">This week</span></div><p class="what">4,000 EGP · Wed · in 3 days · 2/2</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Paid ✓</button></div></div><div class="row wait"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Adam Laurent</button><span class="chip wait">Still open</span></div><p class="what">$200 · Fri 18 Dec · 2/3</p><p class="hint">If it is still open: mention it calmly at the next session and agree on a day.</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Paid ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">A calm message</button></div></div></div>
+<div class="group"><h2>Before the last session: the renewal talk</h2><span class="c">2</span></div>
+<div class="rows"><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Hala Mansour</button><span class="when">Sun 3 Jan</span></div><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="o"></i><i class=""></i></div><p class="what">2 sessions left · package ends Sun 3 Jan</p><p class="hint">Before you send: what has changed for them since the first session? The invitation is one question, not pressure.</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Renewal invitation</button><button disabled tabindex="-1" type="button" class="btn ghost small">They continue ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">Not continuing</button></div></div><div class="row"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Adam Laurent</button><span class="when">Tue 19 Jan</span></div><div class="meter" style="--cells:6" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><p class="what">2 sessions left · package ends Tue 19 Jan</p><p class="hint">Before you send: what has changed for them since the first session? The invitation is one question, not pressure.</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Renewal invitation</button><button disabled tabindex="-1" type="button" class="btn ghost small">They continue ✓</button><button disabled tabindex="-1" type="button" class="btn ghost small">Not continuing</button></div></div></div>
+<div class="group"><h2>Packages past their end date with sessions left</h2><span class="c">1</span></div>
+<div class="rows"><div class="row wait"><div class="top1"><button disabled tabindex="-1" type="button" class="who">Karim Fouad</button><span class="chip wait">Sessions left</span></div><div class="meter" style="--cells:4" aria-hidden="true"><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><p class="what">The package ended on Tue 15 Dec with 2 sessions left.</p><p class="hint">What did you agree at the start for when the time runs out? The tool follows your agreement: 14 days more, once.</p><div class="acts"><button disabled tabindex="-1" type="button" class="btn small">Extend 14 days</button><button disabled tabindex="-1" type="button" class="btn ghost small">A calm message</button><button disabled tabindex="-1" type="button" class="btn ghost small">Close the package</button></div></div></div>
+<div class="dmS-gap"><b>The full path is inside the tool</b><p>The steps between the start and the result are only in the full tool.</p><a class="dmS-cta" href="../../tools/#waitlist-session"><span data-ar-m="انضم لقائمة الانتظار" data-ar-f="انضمي لقائمة الانتظار" data-en="Join the waitlist">انضم لقائمة الانتظار</span></a></div>
+<span class="dmS-label">The result</span>
+<div class="sheet"><section class="sec"><div class="top1"><h2>Adam Laurent</h2><span class="chip ok">Custom package</span></div><div class="meter" style="--cells:6" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class=""></i><i class=""></i></div><dl class="kv"><dt>Sessions</dt><dd>4 of 6 counted · 2 sessions left</dd><dt>Next</dt><dd>today · 3:00 PM</dd><dt>First day of the package</dt><dd>Fri 20 Nov</dd><dt>Last day of the package</dt><dd>Tue 19 Jan</dd><dt>Moves</dt><dd>Move 0 of 2</dd><dt>Price</dt><dd>$600</dd></dl></section><section class="sec"><h3>Sessions</h3><ul class="slist"><li><span><span class="d">Sun 22 Nov · 3:00 PM</span><span class="k">1 · Held</span></span></li><li><span><span class="d">Sun 29 Nov · 3:00 PM</span><span class="k">2 · Held</span></span></li><li><span><span class="d">Sun 6 Dec · 3:00 PM</span><span class="k">3 · Held</span></span></li><li><span><span class="d">Sun 13 Dec · 3:00 PM</span><span class="k">4 · Held</span></span></li><li><span><span class="d">Sun 20 Dec · 3:00 PM</span><span class="k">5 · Upcoming</span></span></li><li><span><span class="d">Sun 27 Dec · 3:00 PM</span><span class="k">6 · Upcoming</span></span></li></ul></section><section class="sec"><h3>Money</h3><div class="pay"><span>Fri 20 Nov · 1/3</span><span>$200 <span class="chip ok">Paid</span></span></div><div class="pay"><span>Fri 18 Dec · 2/3</span><span>$200 <span class="chip wait">Still open</span></span></div><div class="pay"><span>Fri 15 Jan · 3/3</span><span>$200 <span class="chip due">Coming</span></span></div><p class="hint">Paid: $200</p><p class="hint" style="font-weight:600">Payments received</p><div class="pay"><span>Fri 20 Nov · PayPal</span><span>$200</span></div></section></div>
+</main>
+</div></section>
+<div class="dmS-end"><h2><span data-ar-m="دا كان مثال خيالي. عايز تشوف شغلك أنت بالوضوح دا؟" data-ar-f="دا كان مثال خيالي. عايزة تشوفي شغلك أنتِ بالوضوح دا؟" data-en="That was a fictional example. Want to see your own work this clearly?">دا كان مثال خيالي. عايز تشوف شغلك أنت بالوضوح دا؟</span></h2><p><span data-ar-m="الأداة الكاملة بتنزل في يناير. اللي في قائمة الانتظار ليهم خصم 30%." data-ar-f="الأداة الكاملة بتنزل في يناير. اللي في قائمة الانتظار ليهم خصم 30%." data-en="The full tool comes out in January. People on the waitlist get 30% off.">الأداة الكاملة بتنزل في يناير. اللي في قائمة الانتظار ليهم خصم 30%.</span></p><a class="dmS-cta" href="../../ar/tools/#waitlist-session"><span data-ar-m="انضم لقائمة الانتظار" data-ar-f="انضمي لقائمة الانتظار" data-en="Join the waitlist">انضم لقائمة الانتظار</span></a></div>
+<script>
+/* Still page: language + voice switch only. */
+var CTA_AR = "../../ar/tools/#waitlist-session", CTA_EN = "../../tools/#waitlist-session", TITLE = {"ar": "باقاتي وجلساتي · تجربة", "en": "Session & Package · Demo"};
+(function () {
+  var q = location.search, lang = /[?&]lang=en(&|$)/.test(q) ? 'en' : 'ar', g = /[?&]g=f(&|$)/.test(q) ? 'f' : 'm';
+  function cta() {   // the Arabic page opens in the form chosen here
+    if (lang === 'en') return CTA_EN;
+    var p = CTA_AR.split('#');
+    return p[0] + '?g=' + g + (p[1] ? '#' + p[1] : '');
+  }
+  function paint() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = TITLE[lang];
+    document.querySelectorAll('[data-ar-m]').forEach(function (e) {
+      if (lang === 'ar') e.textContent = e.getAttribute('data-ar-' + g);
+      else if (e.hasAttribute('data-en')) e.textContent = e.getAttribute('data-en');
+    });
+    document.querySelectorAll('.dmS-lang').forEach(function (s) { s.hidden = s.getAttribute('data-l') !== lang; });
+    document.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === g)); });
+    document.getElementById('dmS-g').hidden = lang !== 'ar';
+    document.querySelectorAll('.dmS-cta').forEach(function (a) { a.setAttribute('href', cta()); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-g],[data-lang]'); if (!b) return;
+    if (b.hasAttribute('data-g')) g = b.getAttribute('data-g'); else lang = lang === 'ar' ? 'en' : 'ar';
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
