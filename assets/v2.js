@@ -230,7 +230,7 @@
       var demo = !!t.demo, shelf = shelfOf(t.id);
       var price = (t.from ? (ar ? 'من ' : 'from ') : '') + t.usd + ' USD';
       var priceLine = shelf === 'clients'
-        ? (ar ? 'لعملائي بس، متفصّلة على شغلك' : 'For my clients only, adapted to your work')
+        ? (ar ? 'لعملائي بس' : 'For my clients only')
         : esc(price) + (ar ? ' <small>· جوه مصر بالجنيه بسعر اليوم (InstaPay)</small>' : ' <small>· in Egypt: EGP at the day\'s rate (InstaPay)</small>');
       var waAsk = WA + '?text=' + encodeURIComponent(ar ? 'أهلًا آية، عايز' + (f ? 'ة' : '') + ' أعرف أكتر عن أداة «' + t.ar + '» على مقاسي.' : "Hi Aya, I'd like to know more about a custom " + t.en + '.');
       var second = shelf === 'clients'

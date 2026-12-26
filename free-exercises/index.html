@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free exercises | Aya Moustafa</title><link rel="preload" href="../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/cairo.css?v=20261225b2">
+  <title>Free exercises | Aya Moustafa</title><link rel="preload" href="../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/cairo.css?v=20261225g4">
   <meta name="description" content="3 short exercises to try on your own, in under 10 minutes.">
   <link rel="canonical" href="https://ayamoustafa9.github.io/free-exercises/">
   <link rel="alternate" hreflang="en" href="https://ayamoustafa9.github.io/free-exercises/">
@@ -30,21 +30,22 @@
   <meta name="theme-color" content="#eef0ec">
 
   
-  <link rel="stylesheet" href="../assets/site.css?v=20261225b2">
-  <link rel="stylesheet" href="../assets/v2.css?v=20261225b2">
+  <link rel="stylesheet" href="../assets/site.css?v=20261225g4">
+  <link rel="stylesheet" href="../assets/v2.css?v=20261225g4">
   <script>document.documentElement.classList.add('js');</script>
   <script src="../assets/vt.js"></script>
-  <script defer src="../assets/site.js?v=20261225b2"></script>
-  <script defer src="../assets/v2.js?v=20261225b2"></script>
-  <link rel="stylesheet" href="../assets/choose.css?v=20261225b2">
-  <script defer src="../assets/choose.js?v=20261225b2"></script>
+  <script defer src="../assets/site.js?v=20261225g4"></script>
+  <script defer src="../assets/v2.js?v=20261225g4"></script>
+  <link rel="stylesheet" href="../assets/choose.css?v=20261225g4">
+  <script defer src="../assets/choose.js?v=20261225g4"></script>
   
   <script defer src="../assets/ex.js"></script>
-  <link rel="stylesheet" href="../assets/anim.css?v=20261225b2">
-  <script defer src="../assets/anim.js?v=20261225b2"></script>
+  <link rel="stylesheet" href="../assets/anim.css?v=20261225g4">
+  <script defer src="../assets/anim.js?v=20261225g4"></script>
+  <link rel="stylesheet" href="../assets/games.css?v=20261225g4"><script defer src="../assets/daily-en.js?v=20261225g4"></script><script defer src="../assets/games.js?v=20261225g4"></script>
 </head>
 <body data-page="exercises">
-  <script src="../assets/layout.js?v=20261225b2"></script>
+  <script src="../assets/layout.js?v=20261225g4"></script>
 
   <main id="main">
 
@@ -194,6 +195,67 @@
         <p class="say__note small quiet">Nothing you choose is saved or sent anywhere. This is a short exercise, not advice. If you’re going through something heavy right now, please talk to someone you trust or a professional.</p>
       </div>
     </section>
+
+    <section class="section daily-sec" id="daily-question" aria-labelledby="daily-title" data-daily-sec hidden>
+      <div class="wrap">
+        <div class="daily" data-daily>
+          <h2 id="daily-title" class="daily__title">One question a day</h2>
+          <p class="lead gm-js">Flip the card and answer it, just between you and yourself. There is no right or wrong answer.</p>
+          <p class="lead gm-nojs">Answer it, just between you and yourself. There is no right or wrong answer.</p>
+          <div class="daily__card" data-daily-card>
+            <div class="daily__face daily__front gm-js">
+              <p class="daily__tag">Today’s question</p>
+              <button type="button" class="daily__flip" data-daily-flip><span>Flip the card</span></button>
+            </div>
+            <div class="daily__face daily__back">
+              <p class="daily__tag gm-js">Today’s question</p>
+              <p class="daily__q" data-daily-q tabindex="-1">Whose opinion is still ringing in your ears?</p>
+              <p class="daily__note gm-js">The same question all day, and a new one tomorrow.</p>
+              <button type="button" class="text-link daily__close gm-js" data-daily-close>Turn it back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bag-sec" id="bag" aria-labelledby="bag-title">
+      <div class="wrap">
+        <div class="bag" data-bag>
+          <h2 id="bag-title" class="bag__title">What’s in the bag that was never yours?</h2>
+          <p class="lead gm-js">The bag is heavy, and some of it may never have been yours to carry. Tap anything that isn’t yours, and it comes out.</p>
+          <p class="lead gm-nojs">The bag is heavy, and some of it may never have been yours to carry. Write on paper: what would you take out?</p>
+          <div class="bag__hang">
+            <span class="bag__strap" aria-hidden="true"></span>
+            <div class="bag__body">
+              <span class="bag__flap" aria-hidden="true"></span>
+              <ul class="bag__list" data-bag-in aria-label="In the bag">
+                <li class="bag__item">People being upset when I say no</li>
+                <li class="bag__item">Everyone’s mood at home</li>
+                <li class="bag__item">Remembering everything for everyone</li>
+                <li class="bag__item">Someone who won’t help themselves</li>
+                <li class="bag__item">Being “fine” all the time</li>
+                <li class="bag__item">What people say about my life</li>
+                <li class="bag__item">My family’s dream that isn’t mine</li>
+                <li class="bag__item">Work someone else left unfinished</li>
+                <li class="bag__item">My health and my sleep</li>
+                <li class="bag__item">The promises I choose to make</li>
+              </ul>
+            </div>
+            <span class="bag__shadow" aria-hidden="true"></span>
+          </div>
+          <p class="bag__say gm-js" data-bag-say role="status">The bag is heavy.</p>
+          <div class="bag__outside" data-bag-outside hidden>
+            <p class="bag__label" id="bag-out-label">Out of the bag</p>
+            <ul class="bag__list" data-bag-out aria-labelledby="bag-out-label"></ul>
+            <p class="bag__after" data-bag-after>You don’t have to solve all of this today. Seeing that it isn’t yours is enough. <span data-bag-stay>And what stayed inside? Carry it because you chose it.</span></p>
+            <button type="button" class="text-link" data-bag-reset>Fill the bag again</button>
+          </div>
+          <p class="small quiet bag__private gm-js">Nothing here is saved or sent anywhere.</p>
+          <div data-bag-words hidden><span data-w="start">The bag is heavy.</span> <span data-w="one">A little lighter.</span> <span data-w="some">Lighter now.</span> <span data-w="empty">The bag is empty. But two things out there really are yours, and they belong inside.</span> <span data-w="back">Back in the bag. That’s fine too.</span> <span data-w="take">take it out</span> <span data-w="return">put it back</span></div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- The one next step -->
     <section class="section" aria-label="Book a free call">
