@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- BUYER LAUNCHER (20 Dec 2026). One copy per tool on Aya's site, e.g. /app/price-quote/.
+     23 Dec: the tool's code is kept in IndexedDB, not in localStorage: Safari gives localStorage about 2.5 million characters for ALL tools
+     together, and a full set of copies is bigger than that, so the buyer's own work could stop saving. Old copies move over by themselves.
+     lic-api  = the licence server address · lic-tool = the tool's slug · lic-name = its name (Arabic | English). -->
+<meta name="lic-api" content="https://aya-licence.aya-licence.workers.dev">
+<meta name="lic-tool" content="price-quote">
+<meta name="lic-name" content="سعّرها صح|Price &amp; Quote Calculator">
+<title>سعّرها صح</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#22302a;--muted:#5d6b64;--accent:#2f5d50;--line:#dcd6cb;--bad:#9a3b2e}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);
+       font:16px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif;padding:20px}
+  main{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  h1{font-size:22px;margin:0 0 6px;color:var(--accent)}
+  p{margin:0 0 14px;color:var(--muted)}
+  label{display:block;font-weight:600;margin:6px 0}
+  input{width:100%;font:600 18px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;padding:12px;border:1px solid var(--line);border-radius:10px;direction:ltr;text-align:center}
+  button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+  button[disabled]{opacity:.6}
+  .msg{margin-top:14px;min-height:1.5em;color:var(--bad)}
+  .msg.ok{color:var(--accent)}
+  .lang{background:none;color:var(--accent);border:1px solid var(--line);width:auto;padding:6px 12px;margin:0 0 12px;font-size:14px;font-weight:600}
+  .small{font-size:13px;margin-top:16px}
+  .tip{background:#eef3ef;border-radius:10px;padding:12px 14px;color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+<main id="box" hidden>
+  <button class="lang" id="lang" type="button"></button>
+  <h1 id="name"></h1>
+  <p id="intro"></p>
+  <p class="tip" id="tip" hidden></p>
+  <form id="form">
+    <label for="key" id="label"></label>
+    <input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKLM-NPQR" maxlength="24">
+    <button id="go" type="submit"></button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="small" id="privacy"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.content : ''; };
+  var API = meta('lic-api').replace(/\/$/, ''), TOOL = meta('lic-tool'), NAMES = meta('lic-name').split('|');
+  var LS = window.localStorage;
+  var K = { device: 'lic.device', key: 'lic.key', code: 'lic.code.' + TOOL, until: 'lic.until.' + TOOL, lang: 'lic.lang' };
+  var T = {
+    ar: {
+      intro: 'الأداة دي بتفتح بمفتاح الرخصة اللي وصل مع الشراء. المفتاح بيتكتب مرة واحدة بس على كل جهاز.',
+      label: 'مفتاح الرخصة', go: 'نفتح الأداة', checking: 'بنتأكد من الرخصة…', lang: 'English',
+      privacy: 'شغلك وبياناتك بيفضلوا على الجهاز دا بس. الرخصة بس هي اللي بتتراجع، مرة كل 30 يوم على الأقل.',
+      bad_key: 'المفتاح دا مش موجود. لازم يتكتب زي ما وصل بالضبط: 16 حرف ورقم.',
+      stopped: 'الرخصة دي متوقفة. للسؤال: رسالة لآية على Instagram.',
+      wrong_tool: 'المفتاح دا لأداة تانية، مش للأداة دي.',
+      device_limit: 'المفتاح دا شغال بالفعل على جهازين، ودا الحد. لو جهاز اتغيّر، رسالة لآية على Instagram وهي تفتح مكان للجديد.',
+      no_tool: 'في حاجة عندنا مش جاهزة، والمشكلة مش من عندك. رسالة لآية على Instagram.',
+      need_online: 'الأداة محتاجة إنترنت مرة واحدة دلوقتي عشان تتأكد من الرخصة (مرة كل 30 يوم). كل اللي اتكتب فيها لسه موجود على الجهاز.',
+      tip_iphone: 'على الـ iPhone والـ iPad، الأيقونة الأول: من زرار Share في Safari، «\u2066Add\u00a0to\u00a0Home\u00a0Screen\u2069». بعدها الأداة تتفتح من الأيقونة، والمفتاح يتكتب هناك. من غير الأيقونة، Safari ممكن يمسح الشغل لو الأداة متفتحتش حوالي 7 أيام.',
+      tip_app: 'الصفحة دي مفتوحة جوه تطبيق تاني. الأحسن تتفتح من Safari أو Chrome، عشان الشغل يفضل محفوظ في مكان واحد.',
+      offline_first: 'مفيش إنترنت دلوقتي. أول فتح على أي جهاز محتاج إنترنت.',
+      other: 'حصلت مشكلة في التأكد من الرخصة. جرّب كمان شوية، ولو فضلت، رسالة لآية على Instagram.'
+    },
+    en: {
+      intro: 'This tool opens with the licence key that came with your purchase. You type it once on each device.',
+      label: 'Licence key', go: 'Open the tool', checking: 'Checking your licence…', lang: 'عربي',
+      privacy: 'Your work and data stay on this device only. Only the licence is checked, at least once every 30 days.',
+      bad_key: 'This key does not exist. Type it exactly as you received it: 16 letters and numbers.',
+      stopped: 'This licence is stopped. Questions: message Aya on Instagram.',
+      wrong_tool: 'This key is for a different tool.',
+      device_limit: 'This key is already in use on two devices, which is the limit. If you changed a device, message Aya on Instagram and she will free a place for the new one.',
+      no_tool: 'Something on our side is not ready; it is not your fault. Message Aya on Instagram.',
+      need_online: 'The tool needs the internet once now to check your licence (once every 30 days). Everything you wrote in it is still on this device.',
+      tip_iphone: 'On iPhone and iPad, add the icon first: in Safari, tap Share, then “Add to Home Screen”. Then open the tool from the icon and type the key there. Without the icon, Safari may erase your work if you do not open the tool for about 7 days.',
+      tip_app: 'This page is open inside another app. Please open it in Safari or Chrome, so your work stays saved in one place.',
+      offline_first: 'No internet right now. The first opening on any device needs the internet.',
+      other: 'Something went wrong while checking your licence. Try again in a moment; if it stays, message Aya on Instagram.'
+    }
+  };
+  var lang = LS.getItem(K.lang) || 'ar';   // Arabic first, always
+  var $ = function (id) { return document.getElementById(id); };
+  function paint() {
+    var t = T[lang];
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    $('name').textContent = (lang === 'ar' ? NAMES[0] : (NAMES[1] || NAMES[0])) || TOOL;
+    $('intro').textContent = t.intro; $('label').textContent = t.label; $('go').textContent = t.go;
+    $('lang').textContent = t.lang; $('privacy').textContent = t.privacy;
+    var tip = where(); $('tip').hidden = !tip; $('tip').textContent = tip ? t[tip] : '';
+  }
+  function say(code, ok) { var m = $('msg'); m.textContent = T[lang][code] || code; m.className = 'msg' + (ok ? ' ok' : ''); }
+  function showForm(code) { paint(); $('box').hidden = false; if (code) say(code); var k = LS.getItem(K.key); if (k) $('key').value = k; }
+
+  // where is this page open? (only to show the right advice; nothing is sent)
+  function icon() { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
+  function apple() { var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
+  function where() { return /Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent || '') ? 'tip_app' : apple() && !icon() ? 'tip_iphone' : ''; }
+
+  // the tool's code: IndexedDB first; localStorage only when IndexedDB does not work (some private windows)
+  function box(mode, act) {
+    return new Promise(function (yes, no) {
+      var late = setTimeout(function () { no(new Error('slow')); }, 3000);
+      var bad = function () { clearTimeout(late); no(new Error('store')); };
+      try {
+        var r = window.indexedDB.open('aya-tools', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('code'); };
+        r.onerror = r.onblocked = bad;
+        r.onsuccess = function () {
+          try {
+            var db = r.result, tx = db.transaction('code', mode), q = act(tx.objectStore('code'));
+            tx.oncomplete = function () { clearTimeout(late); db.close(); yes(q.result); };
+            tx.onerror = tx.onabort = function () { db.close(); bad(); };
+          } catch (e) { bad(); }
+        };
+      } catch (e) { bad(); }
+    });
+  }
+  function oldCopy() { var c = LS.getItem(K.code); return c ? { code: c, until: LS.getItem(K.until) || '' } : null; }
+  function dropOld() { LS.removeItem(K.code); LS.removeItem(K.until); }
+  function keep(code, until) {
+    return box('readwrite', function (s) { return s.put({ code: code, until: until }, TOOL); }).then(dropOld, function () {
+      dropOld(); try { LS.setItem(K.code, code); LS.setItem(K.until, until); } catch (e) { dropOld(); }   // no room: the tool still opens now, but needs internet next time
+    });
+  }
+  function kept() { return box('readonly', function (s) { return s.get(TOOL); }).then(function (v) { return v || oldCopy(); }, oldCopy); }
+
+  function deviceId() {
+    var d = LS.getItem(K.device);
+    if (!d) { d = 'dev-' + (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); LS.setItem(K.device, d); }
+    return d;
+  }
+  function run(code) { document.open(); document.write(code); document.close(); }
+  function forget(all) {   // done before the message shows, so a refused copy is really gone
+    dropOld(); if (all) LS.removeItem(K.key);
+    return box('readwrite', function (s) { return s.delete(TOOL); }).then(null, function () {});
+  }
+
+  function ask(key) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch(API + '/open', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+      body: JSON.stringify({ key: key, device: deviceId(), tool: TOOL }), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { clearTimeout(timer); return r.json(); });
+  }
+
+  function open(key, fromForm) {
+    if (fromForm) { $('go').disabled = true; say('checking', true); }
+    ask(key).then(function (res) {
+      if (res && res.ok && res.code) {
+        LS.setItem(K.key, key);
+        try { if (apple() && navigator.storage && navigator.storage.persist) navigator.storage.persist().then(null, function () {}); } catch (e) {}   // asks Safari to keep the work; it usually says yes to an icon only
+        return keep(res.code, res.until).then(function () { run(res.code); });
+      }
+      var why = (res && res.why) || 'other';
+      var gone = why === 'bad_key' || why === 'stopped' || why === 'wrong_tool' ? forget(true)   // this key must not open the tool anymore
+        : why === 'device_limit' ? forget(false) : Promise.resolve();                            // this device has no place
+      return gone.then(function () { showForm(T.ar[why] ? why : 'other'); $('go').disabled = false; });
+    }, function () {
+      // no answer from the server (offline, or the server is down): the kept copy may open until its date
+      return kept().then(function (c) {
+        if (c && Date.parse(c.until) > Date.now()) { run(c.code); return; }
+        showForm(c ? 'need_online' : 'offline_first');
+        $('go').disabled = false;
+      });
+    });
+  }
+
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); var k = $('key').value.trim(); if (k) open(k, true); });
+  $('lang').addEventListener('click', function () { lang = lang === 'ar' ? 'en' : 'ar'; LS.setItem(K.lang, lang); paint(); $('msg').textContent = ''; });
+
+  var saved = LS.getItem(K.key);
+  if (saved) open(saved, false); else showForm('');
+})();
+</script>
+</body>
+</html>
