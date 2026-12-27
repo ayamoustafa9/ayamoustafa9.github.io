@@ -46,7 +46,7 @@
       waText: "Hi Aya, I'd like to book a free call.",
       mottoAr: 'اسعى للّي تستاهله، مش اللي سهل توصله',
       mottoEn: 'Strive for what you deserve, not what’s easy to reach.',
-      copyright: '© 2026 Aya Moustafa'
+      copyright: '© ' + Math.max(2026, new Date().getFullYear()) + ' Aya Moustafa'
     },
     ar: {
       skip: 'روح للمحتوى', home: 'آية مصطفى، الرئيسية', name: 'آية مصطفى', mainNav: 'القايمة الرئيسية', footerNav: 'روابط الموقع',
@@ -59,7 +59,7 @@
       mottoAr: 'اسعى للّي تستاهله، مش اللي سهل توصله',
       mottoArF: 'اسعي للّي تستاهليه، مش اللي سهل توصليله',
       mottoEn: '',
-      copyright: '© 2026 آية مصطفى'
+      copyright: '© ' + Math.max(2026, new Date().getFullYear()) + ' آية مصطفى'
     }
   };
   var CONTACTS = [

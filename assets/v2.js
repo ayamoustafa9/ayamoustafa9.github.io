@@ -170,7 +170,7 @@
         '<div class="wl__field"><label for="wl-tool">' + (ar ? 'الأداة' : 'Tool') + '</label><select id="wl-tool" name="tool"><option value="all">' + (ar ? 'كل الأدوات' : 'All the tools') + '</option>' + opts + '</select></div>' +
         '<div class="wl__trap" aria-hidden="true"><label>-<input name="wl_x7" type="text" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="wl__err" role="alert"></p>' +
-        '<div class="pop__row"><button type="submit" class="btn">' + (ar ? (f ? 'ضيفيني للقائمة' : 'ضيفني للقائمة') : 'Add me to the list') + '</button>' + close + '</div>' +
+        '<div class="pop__row"><button type="submit" class="btn">' + (ar ? 'ضيفيني للقائمة' : 'Add me to the list') + '</button>' + close + '</div>' +
         '<p class="wl__hint">' + (ar ? 'رقمك بيوصلني أنا، عشان أبلغك لما الأداة تنزل.' : 'Your number comes to me, so I can tell you when the tool is out.') + '</p>' +
       '</form></div>';
     wlPop.showModal();

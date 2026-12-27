@@ -1,7 +1,7 @@
 window.AYA_DAILY = {
 "first": 20819,
 "all": [
-"Which decision do you keep putting off when you already know the answer?",
+"What scared you a year ago and feels normal now?",
 "The last time you lowered your price, what were you afraid of?",
 "What do you say \"it's fine\" to when it isn't fine?",
 "Which feeling do you use work to run away from?",
@@ -35,7 +35,7 @@ window.AYA_DAILY = {
 "What question do you wish someone would ask you?",
 "What small decision would bring you relief if you made it today?",
 "What do you do at work that surprises people because it comes so easily to you?",
-"What scared you a year ago and feels normal now?",
+"Which decision do you keep putting off when you already know the answer?",
 "What will you lose if you stay where you are?",
 "If both choices were right, which one would you lean toward?",
 "Where did last month's money go? What are the first three things that come to mind?",

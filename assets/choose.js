@@ -48,6 +48,7 @@
       opt('need', 'company', T.companyT, T.companySub) + '</div>';
     box.innerHTML = '<div class="cf__in">' +
       '<div class="cf__top"><img class="cf__logo" src="' + ROOT + 'assets/logo-green.png" alt="' + (ar ? 'فكّر قبل ما تقرر' : 'Reflect Before You Decide') + '" width="140" height="140">' +
+      (reopened ? '' : '<a class="cf__link" href="' + ROOT + (ar ? '' : 'ar/') + '" hreflang="' + (ar ? 'en' : 'ar') + '" lang="' + (ar ? 'en' : 'ar') + '">' + (ar ? 'English' : 'العربية') + '</a>') +
       '<span class="cf__step">' + T.step(at + 1, STEPS.length) + '</span></div>' +
       '<div class="cf__dots" aria-hidden="true">' + STEPS.map(function (_, i) { return '<i' + (i <= at ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
       (at === 0 && !reopened ? '<p class="cf__intro">' + T.intro + '</p>' : '') +
@@ -66,6 +67,12 @@
     var to = new URL(needUrl(pick.need));
     if (to.hash && to.pathname === location.pathname) { location.hash = to.hash; location.reload(); return; }
     location.assign(to.href);
+  }
+  function behind(off) {
+    [].forEach.call(document.body.children, function (c) {
+      if (c === box || c.tagName === 'SCRIPT') return;
+      if (off) c.setAttribute('inert', ''); else c.removeAttribute('inert');
+    });
   }
   function open(fromBar) {
     reopened = !!fromBar;
@@ -87,10 +94,10 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden && reopened) close(); });
     }
     box.hidden = false;
-    document.documentElement.classList.add('cf-open');
+    document.documentElement.classList.add('cf-open'); behind(true);
     draw();
   }
-  function close() { box.hidden = true; document.documentElement.classList.remove('cf-open'); }
+  function close() { box.hidden = true; document.documentElement.classList.remove('cf-open'); behind(false); }
   function bar() {
     if (get('aya-start') !== 'done') return;
     var main = document.getElementById('main'); if (!main) return;

@@ -7,7 +7,9 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 
-<title>باقاتي وجلساتي · تجربة</title><link rel="preload" href="../../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/cairo.css?v=20261225g4"><style>
+<title>باقاتي وجلساتي · تجربة</title><link rel="preload" href="../../assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/cairo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/cairo.css?v=20261228a1"><style>
+
+
 
 :root{
   --bg:#f3f4f0; --paper:#ffffff; --ink:#24302a; --muted:#59645d; --line:#d3d9d3; --soft:#e8ece8;
@@ -150,7 +152,7 @@ body.has-paper .app{display:none}
 @media print{
   body.has-paper .app,.overlay,.noprint,#selftest{display:none!important}
   #paper{padding:0;max-width:none;min-height:0}
-  #paper table{break-inside:auto} #paper tr{break-inside:avoid}
+  #paper table{break-inside:auto} #paper tr,#paper ol,#paper .sign{break-inside:avoid} #paper h2{break-after:avoid} #paper ol{break-after:avoid}
 }
 #selftest{position:fixed;left:8px;right:8px;bottom:8px;max-height:46vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7;z-index:99}
 #selftest .f{font-weight:700;color:var(--late)}
