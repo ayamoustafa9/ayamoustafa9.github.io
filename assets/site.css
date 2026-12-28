@@ -101,6 +101,12 @@ h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.25; }
   .book__sep { display: none; }
 }
 .book__wa { font-size: .88rem; line-height: 1.45; color: var(--teal); }
+@media (max-width: 599px) {
+  .book__wa { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.05rem; font-weight: 600; }
+}
+.privacy { max-width: 42rem; }
+.privacy__list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem; }
+.privacy a { overflow-wrap: anywhere; }
 .site-footer .book__note { color: var(--grey); }
 .text-link {
   background: none; border: 0; padding: 0; cursor: pointer;

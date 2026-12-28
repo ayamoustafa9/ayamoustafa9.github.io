@@ -34,7 +34,8 @@
     { key: 'feedback',  path: 'feedback/',       menu: false, en: 'Feedback',          ar: 'الآراء' },
     { key: 'how',       path: 'how-it-works/',   menu: false, en: 'How a session works', ar: 'الجلسة بتمشي إزاي' },
     { key: 'weekly',    path: 'weekly-group/',   menu: false, en: 'Thursday Evening Meeting', ar: 'المساحة الأسبوعية' },
-    { key: 'exercises', path: 'free-exercises/', menu: false, en: 'Free exercises',    ar: 'تمارين مجانية' }
+    { key: 'exercises', path: 'free-exercises/', menu: false, en: 'Free exercises',    ar: 'تمارين مجانية' },
+    { key: 'privacy',   path: 'privacy/',        menu: false, en: 'Privacy',           ar: 'الخصوصية' }
   ];
   var T = {
     en: {
